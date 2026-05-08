@@ -11,52 +11,71 @@ const featuredHref = featured ? `/reports/${featured.slug}` : "#";
 const fmtDate = (d: Date) =>
   d.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
 
-const heroSummary = "目标：\n根据赛题直接生成一版能上台答辩的 PPT 和演讲稿材料。";
+const heroSummary =
+  "目标：\n根据赛题直接生成一版能上台答辩的 PPT 和演讲稿材料。\n网页端负责展示案例、五个角色的功能分工与交接回放，代码负责真正运行多角色流程并产出首版答辩包。";
 
-const projectParts = [
-  {
-    label: "展示层",
-    title: "vercel部署的网页展示端",
-    text:
-      "这是面向评委与访客的网站。它负责展示首页、案例页、回放页、角色页，以及你现在看到的使用指南。",
-    items: ["展示案例与结果", "承载 replay 回放", "解释角色与方法", "让非技术评委也能快速看懂"],
-  },
-  {
-    label: "工作流引擎",
-    title: "Github上的multi-agent文件夹代码",
-    text:
-      "这是真正运行多角色流程的项目。它接收题目、目标和约束，按顺序调用 5 个角色，最后产出首版答辩包。",
-    items: ["拆题与定义边界", "围绕主线组织证据", "形成判断并自我质疑", "输出 PPT、演讲稿、报告和 transcript"],
-  },
-];
+const caseRequirement =
+  "比赛要求：每个小组都是一个投资团队，有 1000 万港币的投资资金。各个参赛组需要在公司网站里选择出 5 只基金组成基金投资组合，每只基金的投资比例相加等于 100%，可以自由设置投资比例。";
 
-const comparisonRows = [
+const roleCards = [
   {
-    issue: "破题顺序",
-    defaultMode: "先各自搜，再慢慢拼。",
-    caseforgeMode: "先收束题目，再让研究围绕问题生长。",
+    number: "01",
+    name: "破题",
+    failure: "第一晚所有人都在解不同版本的题目。",
+    action: "先收束题目、确认目标与边界，让团队站到同一条主线上。",
+    handoff: "交给下一棒：问题简报、子问题、证据需求。",
+    bg: "rgba(232, 237, 244, 0.96)",
+    border: "rgba(23, 58, 99, 0.16)",
+    chipBg: "rgba(23, 58, 99, 0.10)",
+    chipColor: "#173A63",
   },
   {
-    issue: "内容成型",
-    defaultMode: "PPT 提前开做，但主线其实还没定。",
-    caseforgeMode: "先形成一条可 defend 的主线，再进入展示包装。",
+    number: "02",
+    name: "取材",
+    failure: "资料越来越多，但主线并没有真正长出来。",
+    action: "围绕上一棒交来的问题找材料，不围绕好奇心横向失控。",
+    handoff: "交给下一棒：证据材料包、来源轨迹、覆盖缺口。",
+    bg: "rgba(216, 239, 231, 0.94)",
+    border: "rgba(11, 107, 95, 0.18)",
+    chipBg: "rgba(11, 107, 95, 0.10)",
+    chipColor: "#0B6B5F",
   },
   {
-    issue: "质疑时机",
-    defaultMode: "等定稿后才发现逻辑漏洞。",
-    caseforgeMode: "把质疑前置到成稿前，让修订发生在最便宜的时候。",
+    number: "03",
+    name: "成论",
+    failure: "PPT 先开做，但真正要讲的判断还没定。",
+    action: "把证据压成观点、把权衡压成选择，形成可答辩主线。",
+    handoff: "交给下一棒：推荐论点、权衡逻辑、未决问题。",
+    bg: "rgba(255, 255, 255, 0.96)",
+    border: "rgba(47, 39, 24, 0.10)",
+    chipBg: "rgba(31, 37, 51, 0.08)",
+    chipColor: "#1F2533",
   },
-];
-
-const proofs = [
-  "完整跑通从赛题输入到首版答辩包输出的闭环。",
-  "Skeptic 会把脆弱结论打回去，修订价值是可观察的。",
-  "角色、方法和回放已经拆成独立页面，首页不再承担全部解释工作。",
+  {
+    number: "04",
+    name: "质疑",
+    failure: "团队太快说服自己，脆弱结论直接活到定稿。",
+    action: "专门质疑薄弱假设、薄弱支撑和过快跳步，把最贵的返工提前。",
+    handoff: "打回上一棒：异议点、关键缺陷、修订方向。",
+    bg: "rgba(252, 230, 217, 0.96)",
+    border: "rgba(181, 74, 26, 0.24)",
+    chipBg: "rgba(181, 74, 26, 0.12)",
+    chipColor: "#B54A1A",
+  },
+  {
+    number: "05",
+    name: "成稿",
+    failure: "逻辑刚稳定，团队又被版式和文档工作拖散。",
+    action: "把通过审视的答案整理成可排练的答辩包，而不是重新开一轮写稿。",
+    handoff: "最终产物：PPT 大纲、演讲稿、交接记录。",
+    bg: "rgba(255, 247, 232, 0.96)",
+    border: "rgba(126, 90, 45, 0.18)",
+    chipBg: "rgba(126, 90, 45, 0.10)",
+    chipColor: "#7E5A2D",
+  },
 ];
 
 const caseStoryTitle = "从项目作者真实比赛与获奖经历中\n总结出一套可复用工作流";
-const caseStoryBrief =
-  "比赛要求：每个小组都是一个投资团队，有 1000 万港币的投资资金。各个参赛组需要在公司网站里选择出 5 只基金组成基金投资组合，每只基金的投资比例相加等于 100%，可以自由设置投资比例。";
 ---
 
 <BaseLayout
@@ -97,15 +116,15 @@ const caseStoryBrief =
             <a href={featuredHref} class="button button-secondary">
               直接看案例
             </a>
-            <a href="/architecture" class="button button-secondary">
-              看角色设计
+            <a href="#role-cards" class="button button-secondary">
+              看五个角色
             </a>
           </div>
 
           <div class="mt-8 grid gap-3 sm:grid-cols-3">
             <div class="metric-tile">
               <div class="metric-value">5</div>
-              <div class="mt-2 text-sm font-semibold text-ink">AI 角色</div>
+              <div class="mt-2 text-sm font-semibold text-ink">角色分工</div>
             </div>
             <div class="metric-tile">
               <div class="metric-value">14</div>
@@ -150,24 +169,24 @@ const caseStoryBrief =
               <text x="95" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">模糊赛题</text>
 
               <rect x="210" y="40" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-              <text x="275" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Scoper</text>
+              <text x="275" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">破题</text>
               <text x="275" y="86" text-anchor="middle" font-size="12" fill="#1F2533">先定义问题</text>
 
               <rect x="210" y="120" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-              <text x="275" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Sourcer</text>
+              <text x="275" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">取材</text>
               <text x="275" y="166" text-anchor="middle" font-size="12" fill="#1F2533">再围绕问题找证据</text>
 
               <rect x="210" y="200" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-              <text x="275" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Analyst</text>
+              <text x="275" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">成论</text>
               <text x="275" y="246" text-anchor="middle" font-size="12" fill="#1F2533">把材料压成主线</text>
 
               <rect x="210" y="280" width="130" height="60" rx="16" fill="#FCE6D9" stroke="#B54A1A" stroke-width="2"></rect>
-              <text x="275" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#B54A1A">Skeptic</text>
+              <text x="275" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#B54A1A">质疑</text>
               <text x="275" y="326" text-anchor="middle" font-size="12" fill="#1F2533">主动打回脆弱结论</text>
 
               <rect x="390" y="150" width="130" height="72" rx="18" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
               <text x="455" y="178" text-anchor="middle" font-size="12" fill="#5E6472">通过审视后</text>
-              <text x="455" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">Editor</text>
+              <text x="455" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">成稿</text>
 
               <rect x="570" y="110" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
               <text x="630" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">PPT 大纲</text>
@@ -193,69 +212,64 @@ const caseStoryBrief =
           </figure>
         </aside>
       </div>
+
     </div>
   </section>
 
-  <section class="container-wide mt-16">
-    <div class="panel p-6 sm:p-8 lg:p-10">
-      <div class="max-w-4xl">
-        <div class="section-kicker mb-4">两个项目</div>
-        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-          一个负责展示，一个负责真正运行。
-        </h2>
-      </div>
-
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
-        {
-          projectParts.map((part) => (
-            <article class="panel p-6 sm:p-8">
-              <div class="label-chip border-line bg-paper text-muted">{part.label}</div>
-              <h3 class="mt-4 font-display text-3xl text-ink">{part.title}</h3>
-              <p class="mt-4 text-sm leading-relaxed text-muted">{part.text}</p>
-              <div class="mt-6 space-y-3">
-                {part.items.map((item) => (
-                  <div class="rounded-[20px] border border-line bg-paper/75 px-4 py-4 text-sm leading-relaxed text-muted">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))
-        }
-      </div>
+  <section id="role-cards" class="container-wide mt-16">
+    <div class="max-w-3xl">
+      <div class="section-kicker mb-4">五个角色</div>
+      <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+        评委真正会看的，不是有没有五个名字，而是每一棒为什么存在。
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-muted">
+        这五个角色不是并排摆设。它们分别在解决商赛里最常见的五种失败：
+        题目失焦、研究发散、观点松散、逻辑摇晃和成稿脱节。
+      </p>
     </div>
-  </section>
 
-  <section class="container-wide mt-16">
-    <div class="panel p-6 sm:p-8 lg:p-10">
-      <div class="grid gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
-        <div>
-          <div class="section-kicker mb-4">为什么不是聊天框加人工分工</div>
-          <h2 class="font-display text-4xl leading-tight tracking-tight text-ink">
-            它不是在替代一个工具，而是在替代一整段返工。
-          </h2>
-          <p class="mt-4 text-base leading-relaxed text-muted">
-            CaseForge 的关键不是“能写”，而是把破题、取材、成论、质疑、成稿排成一个正确顺序。
-          </p>
-        </div>
-
-        <div class="overflow-x-auto rounded-[24px] border border-line">
-          <div class="grid min-w-[535px] grid-cols-[110px_1fr_1fr] bg-paper text-sm">
-            <div class="border-b border-line px-4 py-3 font-semibold text-ink">节点</div>
-            <div class="border-b border-l border-line px-4 py-3 font-semibold text-ink">默认做法</div>
-            <div class="border-b border-l border-line px-4 py-3 font-semibold text-ink">CaseForge</div>
-            {
-              comparisonRows.map((row) => (
-                <div class="contents">
-                  <div class="border-b border-line px-4 py-4 text-sm font-semibold text-signal">{row.issue}</div>
-                  <div class="border-b border-l border-line bg-white px-4 py-4 text-sm leading-relaxed text-muted">{row.defaultMode}</div>
-                  <div class="border-b border-l border-line bg-accentSoft/35 px-4 py-4 text-sm leading-relaxed text-ink/85">{row.caseforgeMode}</div>
+    <div class="mt-8 space-y-4">
+      {
+        roleCards.map((role) => (
+          <article
+            class="panel overflow-hidden p-6 sm:p-7"
+            style={`background:${role.bg}; border-color:${role.border};`}
+          >
+            <div class="grid gap-6 lg:grid-cols-[150px_1fr_0.95fr] lg:items-start">
+              <div>
+                <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
+                  第 {role.number} 角
                 </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
+                <h3 class="mt-4 font-display text-4xl text-ink">{role.name}</h3>
+                <div
+                  class="mt-4 inline-flex rounded-full px-3 py-1 text-[11px] font-semibold"
+                  style={`background:${role.chipBg}; color:${role.chipColor};`}
+                >
+                  这一棒负责什么
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  它在解决什么失败
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-ink/80">{role.failure}</p>
+                <div class="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  它在做什么动作
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{role.action}</p>
+              </div>
+
+              <div class="rounded-[22px] border border-line/70 bg-white/72 p-5">
+                <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  它向下一棒交什么
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-ink/80">{role.handoff}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 
@@ -271,12 +285,8 @@ const caseStoryBrief =
             AIA 香港教育金案例展示了这套流程如何从一个具体场景出发，产出首版 PPT、演讲稿与可回放交接记录。
           </p>
 
-          <div class="mt-6 space-y-3">
-            {proofs.map((item) => (
-              <div class="rounded-[20px] border border-line bg-paper/75 px-4 py-4 text-sm leading-relaxed text-muted">
-                {item}
-              </div>
-            ))}
+          <div class="mt-6 rounded-[20px] border border-line bg-paper/75 px-4 py-4 text-sm leading-relaxed text-muted">
+            {caseRequirement}
           </div>
 
           <div class="mt-6 flex flex-wrap gap-3">
@@ -301,8 +311,7 @@ const caseStoryBrief =
           <h3 class="mt-3 font-display text-3xl leading-tight text-ink">
             {featured.data.title}
           </h3>
-          <p class="mt-3 text-base leading-relaxed text-muted">{caseStoryBrief}</p>
-          <p class="mt-5 text-sm leading-relaxed text-ink/80">{featured.data.summary}</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">{featured.data.summary}</p>
           <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono text-muted">
             <span>{fmtDate(featured.data.date)}</span>
             <span>·</span>
@@ -313,39 +322,4 @@ const caseStoryBrief =
     </section>
   )}
 
-  <section id="case-files" class="container-wide mt-16">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <div class="section-kicker mb-4">案例列表</div>
-        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-          已发布的工作流产物。
-        </h2>
-      </div>
-      <div class="text-sm text-muted">当前已发布 {reports.length} 个案例</div>
-    </div>
-
-    <div class="mt-8 grid gap-4">
-      {
-        reports.map((report) => (
-          <a href={`/reports/${report.slug}`} class="panel block p-6 hover:-translate-y-0.5">
-            <div class="grid gap-5 lg:grid-cols-[160px_1fr_auto] lg:items-start">
-              <div class="text-xs font-mono uppercase tracking-[0.16em] text-muted">
-                {fmtDate(report.data.date)}
-              </div>
-              <div>
-                <h3 class="font-display text-2xl leading-snug text-ink">{report.data.title}</h3>
-                {report.data.subtitle && (
-                  <p class="mt-2 text-sm leading-relaxed text-muted">{report.data.subtitle}</p>
-                )}
-                <p class="mt-4 text-sm leading-relaxed text-ink/80">
-                  {report.data.summary}
-                </p>
-              </div>
-              <div class="text-right text-sm font-semibold text-accent">查看 →</div>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-  </section>
 </BaseLayout>

@@ -10,7 +10,7 @@ const { slug } = Astro.params;
 
 <BaseLayout
   title="回放 · CaseForge"
-  description="回放五个 AI 角色之间的真实交接过程，观察一版答辩材料是如何被做出来的。"
+  description="回放五个角色之间的真实交接过程，观察一版答辩材料是如何被做出来的。"
 >
   <section class="container-wide">
     <div class="hero-shell">
@@ -22,7 +22,7 @@ const { slug } = Astro.params;
           </h1>
           <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">
             这里展示的是五个角色之间真实发生的消息顺序。你可以看到简报是怎样形成的、
-            证据是怎样被交接的，以及 Skeptic 如何在最终成稿前把脆弱结论打回去重修。
+            证据是怎样被交接的，以及质疑角色如何在最终成稿前把脆弱结论打回去重修。
           </p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -66,27 +66,27 @@ const { slug } = Astro.params;
     <div class="grid gap-3 md:grid-cols-5">
       <div data-agent="orchestrator" class="agent-pill panel p-4">
         <div class="text-[10px] uppercase tracking-[0.22em] text-muted">总控</div>
-        <div class="mt-2 font-display text-xl text-signal">Orchestrator</div>
+        <div class="mt-2 font-display text-xl text-signal">总控</div>
         <div class="mt-2 text-sm text-muted">负责路由任务，决定下一次交接给谁。</div>
       </div>
       <div data-agent="scoper" class="agent-pill panel p-4">
         <div class="text-[10px] uppercase tracking-[0.22em] text-muted">破题</div>
-        <div class="mt-2 font-display text-xl text-ink">Scoper</div>
+        <div class="mt-2 font-display text-xl text-ink">破题</div>
         <div class="mt-2 text-sm text-muted">先把真正要解的问题讲清楚。</div>
       </div>
       <div data-agent="sourcer" class="agent-pill panel p-4">
         <div class="text-[10px] uppercase tracking-[0.22em] text-muted">取材</div>
-        <div class="mt-2 font-display text-xl text-ink">Sourcer</div>
+        <div class="mt-2 font-display text-xl text-ink">取材</div>
         <div class="mt-2 text-sm text-muted">围绕简报组织可用证据。</div>
       </div>
       <div data-agent="analyst" class="agent-pill panel p-4">
         <div class="text-[10px] uppercase tracking-[0.22em] text-muted">成论</div>
-        <div class="mt-2 font-display text-xl text-ink">Analyst</div>
+        <div class="mt-2 font-display text-xl text-ink">成论</div>
         <div class="mt-2 text-sm text-muted">把证据压成主线、权衡和推荐结论。</div>
       </div>
       <div data-agent="skeptic" class="agent-pill panel p-4">
         <div class="text-[10px] uppercase tracking-[0.22em] text-muted">质疑</div>
-        <div class="mt-2 font-display text-xl text-warm">Skeptic</div>
+        <div class="mt-2 font-display text-xl text-warm">质疑</div>
         <div class="mt-2 text-sm text-muted">在上台前先把逻辑薄弱处挑出来。</div>
       </div>
     </div>
@@ -158,15 +158,6 @@ const { slug } = Astro.params;
     };
 
     const AGENT_NAME = {
-      orchestrator: "Orchestrator",
-      scoper: "Scoper",
-      sourcer: "Sourcer",
-      analyst: "Analyst",
-      skeptic: "Skeptic",
-      editor: "Editor",
-    };
-
-    const AGENT_LABEL = {
       orchestrator: "总控",
       scoper: "破题",
       sourcer: "取材",
@@ -177,8 +168,8 @@ const { slug } = Astro.params;
 
     function displayAgent(agent) {
       const key = String(agent || "").toLowerCase();
-      if (!AGENT_LABEL[key]) return agent;
-      return `${AGENT_LABEL[key]} · ${AGENT_NAME[key]}`;
+      if (!AGENT_NAME[key]) return agent;
+      return AGENT_NAME[key];
     }
 
     function payloadHighlight(event) {
@@ -345,7 +336,7 @@ const { slug } = Astro.params;
         step();
       })
       .catch((err) => {
-        stream.innerHTML = `<div class="panel p-5 text-warm">加载 transcript 失败：${err}</div>`;
+        stream.innerHTML = `<div class="panel p-5 text-warm">加载交接记录失败：${err}</div>`;
       });
   </script>
 </BaseLayout>
