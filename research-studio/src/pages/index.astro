@@ -13,18 +13,20 @@ const fmtDate = (d: Date) =>
 
 const heroSummary = "目标：\n根据赛题直接生成一版能上台答辩的 PPT 和演讲稿材料。";
 
-const problems = [
+const projectParts = [
   {
-    title: "开局太慢",
-    text: "第一晚常浪费在“到底该怎么解题”上。",
+    label: "展示层",
+    title: "vercel部署的网页展示端",
+    text:
+      "这是面向评委与访客的网站。它负责展示首页、案例页、回放页、角色页，以及你现在看到的使用指南。",
+    items: ["展示案例与结果", "承载 replay 回放", "解释角色与方法", "让非技术评委也能快速看懂"],
   },
   {
-    title: "研究太散",
-    text: "资料越来越多，但主线并没有真正长出来。",
-  },
-  {
-    title: "成稿太晚",
-    text: "逻辑问题常常在做完 PPT 后才暴露，返工最贵。",
+    label: "工作流引擎",
+    title: "Github上的multi-agent文件夹代码",
+    text:
+      "这是真正运行多角色流程的项目。它接收题目、目标和约束，按顺序调用 5 个角色，最后产出首版答辩包。",
+    items: ["拆题与定义边界", "围绕主线组织证据", "形成判断并自我质疑", "输出 PPT、演讲稿、报告和 transcript"],
   },
 ];
 
@@ -55,7 +57,6 @@ const proofs = [
 const caseStoryTitle = "从项目作者真实比赛与获奖经历中\n总结出一套可复用工作流";
 const caseStoryBrief =
   "比赛要求：每个小组都是一个投资团队，有 1000 万港币的投资资金。各个参赛组需要在公司网站里选择出 5 只基金组成基金投资组合，每只基金的投资比例相加等于 100%，可以自由设置投资比例。";
-const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作很低效”";
 ---
 
 <BaseLayout
@@ -198,18 +199,26 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
   <section class="container-wide mt-16">
     <div class="panel p-6 sm:p-8 lg:p-10">
       <div class="max-w-4xl">
-        <div class="section-kicker mb-4">它到底解决什么</div>
-        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl whitespace-pre-line">
-          {problemHeading}
+        <div class="section-kicker mb-4">两个项目</div>
+        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+          一个负责展示，一个负责真正运行。
         </h2>
       </div>
 
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
         {
-          problems.map((item) => (
-            <article class="rounded-[24px] border border-line bg-white/72 p-6">
-              <h3 class="font-display text-2xl leading-snug text-ink">{item.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
+          projectParts.map((part) => (
+            <article class="panel p-6 sm:p-8">
+              <div class="label-chip border-line bg-paper text-muted">{part.label}</div>
+              <h3 class="mt-4 font-display text-3xl text-ink">{part.title}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-muted">{part.text}</p>
+              <div class="mt-6 space-y-3">
+                {part.items.map((item) => (
+                  <div class="rounded-[20px] border border-line bg-paper/75 px-4 py-4 text-sm leading-relaxed text-muted">
+                    {item}
+                  </div>
+                ))}
+              </div>
             </article>
           ))
         }
