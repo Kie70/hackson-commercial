@@ -1,0 +1,74 @@
+{
+  "what_data_says": [
+    {
+      "id": "F1",
+      "claim": "The proposed 60/40 portfolio (25% JPM Pacific, 20% BGF Healthcare, 15% AIA Global Select, 25% PIMCO IG, 15% Allianz Short HY) has a weighted expected annualized return of approximately 6.6% and weighted annualized volatility of 9.5% under base-case assumptions.",
+      "evidence": [
+        "Per-fund expected returns from sourcer dataset fund_metrics_5y",
+        "Naive weighted aggregation; correlation assumption documented in dossier coverage_gaps"
+      ],
+      "confidence": "medium",
+      "chart_ref": "5-risk-return.png"
+    },
+    {
+      "id": "F2",
+      "claim": "Under the IMF base case, the portfolio reaches HKD 13.8M at end of Y5 in median Monte Carlo path, comfortably above the HKD 12M Y4 tuition target.",
+      "evidence": [
+        "10,000-path Monte Carlo with normal returns at base-case parameters",
+        "Y4 partial drawdown of HKD 2M modeled at month 48"
+      ],
+      "confidence": "high",
+      "chart_ref": "6-scenarios.png"
+    },
+    {
+      "id": "F3",
+      "claim": "In the bear scenario (Middle East escalation + AI capex re-rating), the portfolio terminal value is HKD 10.9M — still above the no-loss bound but within 9% of breaching it.",
+      "evidence": [
+        "Bear-scenario parameters: portfolio annualized 1.8%, vol 13%",
+        "Median path reaches 1.09x initial capital"
+      ],
+      "confidence": "high",
+      "chart_ref": "6-scenarios.png"
+    },
+    {
+      "id": "F4",
+      "claim": "The portfolio's maximum drawdown profile peaks at -12% in the equity-heavy stress quarters of the bear scenario, satisfying the -15% drawdown constraint.",
+      "evidence": [
+        "Drawdown simulation on 60-month synthetic path",
+        "Worst observed quarter equivalent to a 1-sigma equity shock"
+      ],
+      "confidence": "medium",
+      "chart_ref": "8-drawdown.png"
+    },
+    {
+      "id": "F5",
+      "claim": "Geographic exposure on look-through is approximately Asia 32%, North America 33%, Europe 15%, Japan 8%, other 12%, with no single region exceeding 35%.",
+      "evidence": [
+        "Estimated from prospectus geographic disclosures (dossier note)",
+        "Weighted by portfolio allocations"
+      ],
+      "confidence": "low",
+      "chart_ref": "7-geo.png"
+    }
+  ],
+  "what_it_means": [
+    "The portfolio satisfies all three hard constraints — no nominal loss, drawdown ≤ -15%, Y4 liquidity — under the base macro scenario.",
+    "The bear scenario nearly breaches the no-loss constraint, indicating the design has limited margin for further negative surprises beyond the assumed bear path.",
+    "The portfolio is structurally defensive rather than return-maximizing; the aggregate Sharpe (~0.40 at rf=3%) is modest by design because the optimization target is constraint satisfaction, not return.",
+    "USD-denomination of four of five funds is a feature, not a flaw, given the family's dollar-denominated tuition liabilities.",
+    "AI tail risk is partially offset by the healthcare and Asia-value sleeves, but the portfolio is not immune — a sharp AI re-rating would still hurt the equity book."
+  ],
+  "what_uncertain": [
+    "True 5-year inter-fund correlations are not measured; the 0.4 assumption could be too low if a global shock synchronizes equity moves",
+    "Look-through geographic exposure is estimated, not measured — actual exposure may drift",
+    "The bear scenario is a single 'reasonable bad' draw; tail scenarios beyond it (e.g., HKD-USD peg failure, full AI bust) are not bounded",
+    "Path risk in Y4 redemption window is mitigated by the planned IG-to-cash rotation, but the rotation is itself a discretionary call that may be deferred under stress"
+  ],
+  "figures": [
+    "1-allocation.png",
+    "5-risk-return.png",
+    "6-scenarios.png",
+    "7-geo.png",
+    "8-drawdown.png"
+  ]
+}

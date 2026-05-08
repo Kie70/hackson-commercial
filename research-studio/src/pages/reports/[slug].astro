@@ -1,0 +1,143 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const reports = await getCollection("reports", ({ data }) => !data.draft);
+  return reports.map((r) => ({ params: { slug: r.slug }, props: { report: r } }));
+}
+
+interface Props {
+  report: CollectionEntry<"reports">;
+}
+
+const { report } = Astro.props;
+const { Content } = await report.render();
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+
+const replayLink =
+  report.slug === "aia-hk-fund-contest-2026" ? "/replay/aia-hk-fund-2026" : null;
+---
+
+<BaseLayout
+  title={`${report.data.title} · CaseForge`}
+  description={report.data.summary}
+>
+  <article class="container-prose">
+    <section class="panel mb-8 overflow-hidden p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.16em] text-muted">
+        <span>案例档案</span>
+        <span>·</span>
+        <span>{fmtDate(report.data.date)}</span>
+        {report.data.tags.length > 0 && (
+          <>
+            <span>·</span>
+            <span>{report.data.tags.join(" · ")}</span>
+          </>
+        )}
+      </div>
+
+      <header class="mt-6">
+        <h1 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+          {report.data.title}
+        </h1>
+        {report.data.subtitle && (
+          <p class="mt-4 text-lg leading-relaxed text-muted">{report.data.subtitle}</p>
+        )}
+      </header>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="metric-tile">
+          <div class="text-sm font-semibold text-ink">案例场景</div>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            一道接近真实商赛的题目，被压成了一条可 defend 的答案路径。
+          </p>
+        </div>
+        <div class="metric-tile">
+          <div class="text-sm font-semibold text-ink">工作流</div>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            五角色 AI 协作，并在最终成稿前加入主动质疑回路。
+          </p>
+        </div>
+        <div class="metric-tile">
+          <div class="text-sm font-semibold text-ink">最终产物</div>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            案例文稿、PPT 大纲与可直接练习的演讲稿。
+          </p>
+        </div>
+        <div class="metric-tile">
+          <div class="text-sm font-semibold text-ink">展示价值</div>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            用一个高判断密度的案例，证明这套流程不仅能写，还能组织答辩。
+          </p>
+        </div>
+      </div>
+
+      <aside class="mt-8 rounded-[24px] border border-line bg-paper/75 p-6">
+        <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
+          案例摘要
+        </div>
+        <p class="mt-3 text-base leading-relaxed text-ink/80">{report.data.summary}</p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          {report.data.deck && (
+            <a href={report.data.deck} class="button button-primary" download>
+              下载 PPT
+            </a>
+          )}
+          {replayLink && (
+            <a href={replayLink} class="button button-secondary">
+              回放 AI 战队
+            </a>
+          )}
+          <a href="/architecture" class="button button-secondary">
+            查看角色设计
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="report-body">
+      <Content />
+    </div>
+
+    {report.data.sources.length > 0 && (
+      <section class="mt-16 border-t border-line pt-8">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+          证据与来源
+        </h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {report.data.sources.map((s) => (
+            <li>
+              {s.url ? (
+                <a href={s.url} target="_blank" rel="noopener" class="text-accent hover:text-warm">
+                  {s.label} ↗
+                </a>
+              ) : (
+                <span class="text-ink/80">{s.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="mt-12 border-t border-line pt-6 text-sm text-muted">
+      {report.data.methodology && (
+        <p class="mb-2">
+          <span class="font-semibold text-ink">方法说明 · </span>
+          {report.data.methodology}
+        </p>
+      )}
+      <p>
+        这份案例属于 CaseForge 展示体系的一部分：一套面向校园商赛的 AI 协作工作流，
+        目标是在更短时间内帮队伍拿到更清晰、更稳的首版答辩材料。完整方法见
+        <a href="/about" class="text-accent hover:text-warm"> 方法页 </a>
+        ，角色设计见
+        <a href="/architecture" class="text-accent hover:text-warm"> AI 角色页</a>。
+      </p>
+    </footer>
+  </article>
+</BaseLayout>

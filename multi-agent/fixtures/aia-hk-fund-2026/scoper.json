@@ -1,0 +1,72 @@
+{
+  "topic": "AIA HK Treasure Master Plus 2 — 5-year fund portfolio for the simulated investment contest",
+  "core_question": "Given a Hong Kong cross-border family of four with a 2030 tuition deadline (HKD 10M capital, 5-year horizon, no nominal capital loss, drawdown ≤ -15%, progressive liquidity from Y3), what 5-fund allocation on AIA's Treasure Master Plus 2 platform jointly satisfies all three constraints under the IMF Apr 2026 macro baseline?",
+  "sub_questions": [
+    {
+      "id": "SQ1",
+      "text": "Which fund families on the AIA Treasure Master Plus 2 platform offer the asset class coverage needed for a 60/40 balanced strategy with healthcare and Asia tilts?",
+      "rationale": "Without an enumerable fund universe we cannot make defensible picks; the contest requires exactly 5 funds from this platform."
+    },
+    {
+      "id": "SQ2",
+      "text": "How does the IMF April 2026 base case on Middle East conflict, AI capex risk, and inflation path constrain the 5-year asset-class outlook for global equities, IG credit, and short-duration HY?",
+      "rationale": "A defensible allocation must reference a stated macro view; without it the portfolio looks arbitrary to judges."
+    },
+    {
+      "id": "SQ3",
+      "text": "What is the platform-specific risk of selecting cash-distribution share classes or suspended single-country funds (e.g., Russia/Eastern Europe) on the Treasure Master Plus 2 platform?",
+      "rationale": "These are domain-specific traps; mentioning them signals product literacy to AIA judges."
+    },
+    {
+      "id": "SQ4",
+      "text": "Under three forward macro scenarios (base / AI bull / Middle East bear), does a candidate 60/40 portfolio satisfy the no-loss + drawdown ≤ -15% + Y4 liquidity constraints simultaneously?",
+      "rationale": "Single-point-estimate portfolios fail under stress; we need scenario testing to defend the picks at Q&A."
+    },
+    {
+      "id": "SQ5",
+      "text": "What execution sequence (Y0 build, Y2 rebalance, Y3 partial rotation, Y4 redemption) avoids forced selling into a Y4 bear market?",
+      "rationale": "Path risk is a judge favorite — having a rotation plan distinguishes serious work from buy-and-hope."
+    }
+  ],
+  "hypothesis": "A 60/40 portfolio split as JPM Pacific Securities (25%), BGF World Healthcare (20%), AIA Global Select Equity (15%), PIMCO GIS Global IG Credit (25%), Allianz US Short Duration HY (15%) jointly satisfies the three hard constraints in the base macro scenario and remains within the no-loss bound in the bear scenario. This is falsifiable: if the bear scenario produces median 5-year terminal value < HKD 10M, the hypothesis fails.",
+  "data_needs": [
+    {
+      "what": "Treasure Master Plus 2 fund universe (codes, asset class, currency, suspension status)",
+      "suggested_source": "web_fetch",
+      "why": "SQ1, SQ3 — establishes choice set and screens out suspended Russia/EE funds"
+    },
+    {
+      "what": "IMF World Economic Outlook April 2026 — global growth, inflation, geopolitical risk framing",
+      "suggested_source": "perplexity",
+      "why": "SQ2 — anchors the macro narrative used throughout"
+    },
+    {
+      "what": "JPMorgan 2026 Outlook + Mercer 2026 Outlook — sell-side views on AI capex risk and asset-class returns",
+      "suggested_source": "perplexity",
+      "why": "SQ2 — provides ranges for expected returns and volatility"
+    },
+    {
+      "what": "5-year historical NAV / return / volatility / max drawdown for the 5 candidate funds",
+      "suggested_source": "finance_mcp",
+      "why": "SQ4 — required for scenario simulation; if unavailable, fall back to illustrative figures and disclose"
+    }
+  ],
+  "success_criteria": [
+    "Each of the 5 funds has at least one explicit reason linked to a sub-question (not vibes)",
+    "Three macro scenarios are simulated and the constraints are checked in each",
+    "Coverage gaps are explicitly listed; no number appears without a source",
+    "The execution sequence avoids any single forced redemption event"
+  ],
+  "out_of_scope": [
+    "Comparing Treasure Master Plus 2 to alternative ILAS or direct-fund routes",
+    "Currency hedging overlays (would add complexity without proportional contest payoff)",
+    "Active rebalancing strategies — contest brief specifies a static 5-year allocation",
+    "Tax optimization beyond noting Treasure Master Plus 2's insurance-wrapper effects"
+  ],
+  "known_pitfalls": [
+    "Cash distribution share classes (Dis) may pay out of capital, eroding NAV — avoid for capital-preservation goals",
+    "BGF Emerging Europe and BNP Russia Equity remain suspended — selecting these would be a basic literacy failure in front of AIA judges",
+    "Treating 5-year horizon as an arbitrary holding period rather than a hard cash-flow deadline",
+    "Citing past performance without an 'as of' date and with no forward-looking macro framing"
+  ]
+}

@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const moments = [
+  {
+    step: "01",
+    title: "先像队长一样把题目讲清楚",
+    text:
+      "起点不是“帮我写个 PPT”，而是比赛题目、团队想走的方向、时间压力，以及预计会面对什么样的评审。",
+  },
+  {
+    step: "02",
+    title: "先锁边界，再让研究展开",
+    text:
+      "这套流程会先判断什么必须证明、什么可以暂缓，因为学生队伍最容易在达成主线前就先淹没在材料里。",
+  },
+  {
+    step: "03",
+    title: "在成本最低的时候施加质疑",
+    text:
+      "真正的压力测试发生在成稿前。这样逻辑跳步会在还来得及修改的时候暴露，而不是等到所有人都在磨版式时才发现问题。",
+  },
+  {
+    step: "04",
+    title: "把答案做成能排练的东西",
+    text:
+      "最后的交付不是为了“读着像”，而是为了“练得动”。PPT 顺序、演讲结构和回放记录都围绕真实团队使用场景来设计。",
+  },
+];
+
+const outputs = [
+  {
+    label: "案例简报",
+    text: "一份边界清楚、约束明确、子问题拆得够细的题目定义。",
+  },
+  {
+    label: "证据 dossier",
+    text: "围绕主线组织的研究材料，而不是零散的截图与链接收藏。",
+  },
+  {
+    label: "答辩材料",
+    text: "可以直接继续编辑和排练的 PPT 大纲与演讲稿。",
+  },
+  {
+    label: "回放记录",
+    text: "能回看每次交接的轨迹，帮助团队理解答案为什么会变强。",
+  },
+];
+
+const advantages = [
+  {
+    title: "更快对齐",
+    text: "统一简报能减少早期最常见的分叉：每个队友都在解不同版本的问题。",
+  },
+  {
+    title: "更强首版",
+    text: "更快拿到一版可 defend 的方案，给后续迭代、补充本地信息和 presenter 风格留出时间。",
+  },
+  {
+    title: "更少隐患",
+    text: "Skeptic 回路会尽量把脆弱结论提前拉到台前，避免答辩现场才暴露。",
+  },
+];
+---
+
+<BaseLayout
+  title="方法 · CaseForge"
+  description="CaseForge 如何帮助校园商赛队伍从比赛题目走到一版更强的答辩材料。"
+>
+  <section class="container-wide">
+    <div class="hero-shell">
+      <div class="max-w-4xl">
+        <div class="section-kicker mb-4">方法 / 团队使用方式</div>
+        <h1 class="font-display text-5xl leading-[0.96] tracking-tight text-ink sm:text-6xl">
+          这套流程，是为商赛冲刺前四十八小时而设计的。
+        </h1>
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">
+          它围绕真实的校园队伍节奏来设计：题目突然落下，没有人想把第一晚浪费掉，
+          队伍需要在做版前先拥有一个能够收束全员的方向。CaseForge 想压缩的，
+          正是这段最混乱、但又最决定成败的中间地带。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-wide mt-16">
+    <div class="max-w-3xl">
+      <div class="section-kicker mb-4">四个关键时刻</div>
+      <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+        它跟着真实学生队伍的节奏走，而不是跟着一个通用 demo 的节奏走。
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {
+        moments.map((moment) => (
+          <article class="panel p-6">
+            <div class="font-display text-3xl text-warm">{moment.step}</div>
+            <h3 class="mt-4 font-display text-2xl leading-snug text-ink">{moment.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{moment.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-wide mt-16">
+    <div class="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+      <article class="panel p-6 sm:p-8">
+        <div class="section-kicker mb-4">输入端</div>
+        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink">
+          不是只有一句 prompt，而是一整个比赛现场。
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          一次好的 run，会从严肃队伍真正拥有的上下文开始：题目、评审对象、
+          时间上限、答案风格、风险偏好，以及哪些部分最值得优先投入精力。
+          正是这些上下文，决定了输出会不会像一个有判断的团队，而不是一个泛化助手。
+        </p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="metric-tile">
+            <div class="text-sm font-semibold text-ink">比赛题目</div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              原始题面、约束条件、目标交付物与时间预算。
+            </p>
+          </div>
+          <div class="metric-tile">
+            <div class="text-sm font-semibold text-ink">团队意图</div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              团队想坚持什么样的答案，以及希望如何表达。
+            </p>
+          </div>
+          <div class="metric-tile">
+            <div class="text-sm font-semibold text-ink">展示情境</div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              时间限制、呈现语气以及可能面临的评委压力。
+            </p>
+          </div>
+          <div class="metric-tile">
+            <div class="text-sm font-semibold text-ink">修订压力</div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              哪些地方最容易被质疑，哪些地方需要更硬的支撑。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel p-6 sm:p-8">
+        <div class="section-kicker mb-4">输出端</div>
+        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink">
+          输出的是能推动队伍前进的东西，而不只是能阅读的东西。
+        </h2>
+        <div class="mt-6 space-y-3">
+          {
+            outputs.map((item) => (
+              <div class="rounded-[22px] border border-line bg-paper/75 p-5">
+                <div class="text-sm font-semibold text-ink">{item.label}</div>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container-wide mt-16">
+    <div class="max-w-3xl">
+      <div class="section-kicker mb-4">为什么重要</div>
+      <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+        这套产品真正想优化的，是学生队伍如何使用自己最贵的时间。
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        advantages.map((item) => (
+          <article class="panel p-6">
+            <h3 class="font-display text-2xl leading-snug text-ink">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-wide mt-16">
+    <div class="panel p-6 sm:p-8 lg:p-10">
+      <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <div class="section-kicker mb-4">下一步</div>
+          <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+            这套方法已经能在展示案例里看见。
+          </h2>
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+            AIA 教育金案例展示了这套流程如何把一份接近真实商赛的问题，
+            推进成一条清晰答案路径、一份 PPT 大纲和一份可直接练习的演讲稿。
+            回放页则让整个交接过程不再是黑箱。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/reports/aia-hk-fund-contest-2026" class="button button-primary">
+            查看案例
+          </a>
+          <a href="/replay/aia-hk-fund-2026" class="button button-secondary">
+            回放过程
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

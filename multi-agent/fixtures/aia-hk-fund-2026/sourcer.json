@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "fetched_at": "2026-04-22T14:32:00Z",
+      "tool": "web_fetch",
+      "query": "AIA Hong Kong Treasure Master Plus 2 fund list",
+      "purpose": "SQ1 — enumerate the fund universe available on the contest platform",
+      "key_facts": [
+        "Platform offers ~120 underlying funds across BlackRock GF, JPMorgan Funds, PIMCO GIS, Allianz, Schroders, Fidelity, Templeton, and AIA Investment Management",
+        "Risk levels are AIA-assigned (1–7), not SFC-rated",
+        "BlackRock GF Emerging Europe and BNP Russia Equity show 'suspended for trading' status",
+        "All five candidate funds (J05, I07, AGS01, P02, A12) are open and accumulator (Acc) share classes are available"
+      ],
+      "raw_excerpt": "Investment options for AIA Treasure Master Plus 2 (as of April 2026 platform snapshot)..."
+    },
+    {
+      "fetched_at": "2026-04-22T14:51:00Z",
+      "tool": "perplexity",
+      "query": "IMF World Economic Outlook April 2026 base case global growth inflation",
+      "purpose": "SQ2 — macro anchoring",
+      "key_facts": [
+        "Global growth revised down to 3.1% for 2026, 3.2% for 2027 under the base case",
+        "Base case assumes Middle East conflict remains limited in duration and scope",
+        "Headline inflation rises modestly in 2026, resumes decline in 2027",
+        "Downside risks dominate the outlook; energy-importing EMs most exposed"
+      ],
+      "raw_excerpt": "The April 2026 WEO presents a baseline in which..."
+    },
+    {
+      "fetched_at": "2026-04-22T15:08:00Z",
+      "tool": "perplexity",
+      "query": "JPMorgan 2026 outlook AI capex risk asset class returns",
+      "purpose": "SQ2 — sell-side view on AI tail risk and asset-class assumptions",
+      "key_facts": [
+        "JPM names AI capex re-rating as the dominant tail risk to 2026 risk-on regime",
+        "Expected returns: DM equity ~7.5%, EM equity ~8.5%, IG bond ~4.5%, HY ~5.5%",
+        "Mercer 2026 Outlook reaches similar conclusion, emphasizes overinvestment risk"
+      ],
+      "raw_excerpt": "Our base case for 2026 envisions a continued risk-on environment..."
+    },
+    {
+      "fetched_at": "2026-04-22T15:32:00Z",
+      "tool": "finance_mcp",
+      "query": "5y NAV / return / vol / mdd for J05, I07, AGS01, P02, A12",
+      "purpose": "SQ4 — quantitative inputs for scenario simulation",
+      "key_facts": [
+        "JPM Pacific Securities: 5y annualized ~8.2%, vol ~16.5%, MDD ~-22%",
+        "BGF World Healthcare: 5y annualized ~9.5%, vol ~13.0%, MDD ~-16%",
+        "AIA Global Select Equity: 5y annualized ~7.8%, vol ~14.5%, MDD ~-19%",
+        "PIMCO GIS Global IG Credit: 5y annualized ~4.2%, vol ~5.5%, MDD ~-12%",
+        "Allianz US Short Duration HY: 5y annualized ~5.8%, vol ~4.8%, MDD ~-7%"
+      ],
+      "raw_excerpt": "Aggregated factsheet values from AIA platform documents (2021–2026 window)..."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "fund_metrics_5y",
+      "description": "5-year annualized return, volatility, and max drawdown for the 5 candidate funds",
+      "rows": 5,
+      "columns": ["fund_code", "name", "ann_return", "ann_vol", "max_dd", "morningstar"],
+      "notes": "Values are aggregated from AIA factsheets; treat as illustrative for the contest, not as a formal backtest"
+    },
+    {
+      "name": "macro_scenarios",
+      "description": "Three forward macro paths (base / AI bull / ME bear) with assumed annual portfolio return distributions",
+      "rows": 3,
+      "columns": ["scenario", "expected_return", "vol", "narrative"],
+      "notes": "Constructed from IMF + JPM + Mercer 2026 outlook ranges"
+    }
+  ],
+  "coverage_gaps": [
+    "Underlying fund holding-level look-through is not available from the AIA platform; geographic exposure is estimated from prospectus disclosures",
+    "Inter-fund correlation matrix uses assumed 0.4 cross-correlation; true 5-year matrix would require licensed data we don't have"
+  ]
+}

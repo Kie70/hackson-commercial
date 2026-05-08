@@ -1,0 +1,5 @@
+{
+  "items": [],
+  "verdict": "pass",
+  "rationale": "Both material issues from round 1 have been addressed. F4 now reports both median and 95th-percentile drawdown and is honest about marginal breach in the worst 5% of paths. F5 widens the threshold language and acknowledges estimation error explicitly. F2 precision has been softened to a range. The what_it_means section now correctly hedges base vs bear scenario satisfaction. No remaining material issues."
+}

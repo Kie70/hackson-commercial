@@ -1,0 +1,351 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { slug: "aia-hk-fund-2026" } }];
+}
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout
+  title="回放 · CaseForge"
+  description="回放五个 AI 角色之间的真实交接过程，观察一版答辩材料是如何被做出来的。"
+>
+  <section class="container-wide">
+    <div class="hero-shell">
+      <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+        <div>
+          <div class="section-kicker mb-4">回放 / 交接过程</div>
+          <h1 class="font-display text-5xl leading-[0.96] tracking-tight text-ink sm:text-6xl">
+            看这支 AI 战队，如何一棒一棒把首版答辩材料做出来。
+          </h1>
+          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">
+            这里展示的是五个角色之间真实发生的消息顺序。你可以看到简报是怎样形成的、
+            证据是怎样被交接的，以及 Skeptic 如何在最终成稿前把脆弱结论打回去重修。
+          </p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="metric-tile">
+            <div class="metric-value">5</div>
+            <div class="mt-2 text-sm font-semibold text-ink">个角色</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">14</div>
+            <div class="mt-2 text-sm font-semibold text-ink">条交接</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">2</div>
+            <div class="mt-2 text-sm font-semibold text-ink">轮复核</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">3</div>
+            <div class="mt-2 text-sm font-semibold text-ink">个最终产物</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-wide mt-8">
+    <div class="panel sticky top-[88px] z-20 mb-6 px-5 py-4 backdrop-blur">
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="play" class="button button-primary">
+          ▶ 自动播放
+        </button>
+        <button id="step" class="button button-secondary">
+          单步前进
+        </button>
+        <button id="reset" class="button button-secondary">
+          重置
+        </button>
+        <span id="counter" class="ml-auto text-sm font-mono text-muted">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-5">
+      <div data-agent="orchestrator" class="agent-pill panel p-4">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-muted">总控</div>
+        <div class="mt-2 font-display text-xl text-signal">Orchestrator</div>
+        <div class="mt-2 text-sm text-muted">负责路由任务，决定下一次交接给谁。</div>
+      </div>
+      <div data-agent="scoper" class="agent-pill panel p-4">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-muted">破题</div>
+        <div class="mt-2 font-display text-xl text-ink">Scoper</div>
+        <div class="mt-2 text-sm text-muted">先把真正要解的问题讲清楚。</div>
+      </div>
+      <div data-agent="sourcer" class="agent-pill panel p-4">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-muted">取材</div>
+        <div class="mt-2 font-display text-xl text-ink">Sourcer</div>
+        <div class="mt-2 text-sm text-muted">围绕简报组织可用证据。</div>
+      </div>
+      <div data-agent="analyst" class="agent-pill panel p-4">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-muted">成论</div>
+        <div class="mt-2 font-display text-xl text-ink">Analyst</div>
+        <div class="mt-2 text-sm text-muted">把证据压成主线、权衡和推荐结论。</div>
+      </div>
+      <div data-agent="skeptic" class="agent-pill panel p-4">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-muted">质疑</div>
+        <div class="mt-2 font-display text-xl text-warm">Skeptic</div>
+        <div class="mt-2 text-sm text-muted">在上台前先把逻辑薄弱处挑出来。</div>
+      </div>
+    </div>
+
+    <div id="stream" class="mt-6 space-y-3"></div>
+  </section>
+
+  <style>
+    .agent-pill {
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .agent-pill.active {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 30px rgba(11, 107, 95, 0.18);
+      border-color: rgba(11, 107, 95, 0.4);
+    }
+
+    .agent-pill[data-agent="orchestrator"].active,
+    .agent-pill[data-agent="skeptic"].active {
+      box-shadow: 0 20px 30px rgba(181, 74, 26, 0.18);
+      border-color: rgba(181, 74, 26, 0.4);
+    }
+
+    .event {
+      animation: slideIn 260ms ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+  <script define:vars={{ slug }}>
+    const stream = document.getElementById("stream");
+    const counter = document.getElementById("counter");
+    const playBtn = document.getElementById("play");
+    const stepBtn = document.getElementById("step");
+    const resetBtn = document.getElementById("reset");
+
+    let events = [];
+    let cursor = 0;
+    let playing = false;
+    let timer = null;
+    const STEP_MS = 1500;
+
+    const KIND_LABEL = {
+      plan: "任务下发",
+      deliverable: "阶段产出",
+      critique: "红队质疑",
+      revision: "打回修订",
+      final: "最终成稿",
+    };
+
+    const KIND_COLOR = {
+      plan: { bg: "#E8EDF4", text: "#173A63" },
+      deliverable: { bg: "#D8EFE7", text: "#0B6B5F" },
+      critique: { bg: "#FCE6D9", text: "#B54A1A" },
+      revision: { bg: "#FCE0D1", text: "#8C3411" },
+      final: { bg: "#E7F2EA", text: "#0C5B38" },
+    };
+
+    const AGENT_NAME = {
+      orchestrator: "Orchestrator",
+      scoper: "Scoper",
+      sourcer: "Sourcer",
+      analyst: "Analyst",
+      skeptic: "Skeptic",
+      editor: "Editor",
+    };
+
+    const AGENT_LABEL = {
+      orchestrator: "总控",
+      scoper: "破题",
+      sourcer: "取材",
+      analyst: "成论",
+      skeptic: "质疑",
+      editor: "成稿",
+    };
+
+    function displayAgent(agent) {
+      const key = String(agent || "").toLowerCase();
+      if (!AGENT_LABEL[key]) return agent;
+      return `${AGENT_LABEL[key]} · ${AGENT_NAME[key]}`;
+    }
+
+    function payloadHighlight(event) {
+      const p = event.payload || {};
+      const kind = event.kind;
+
+      if (kind === "deliverable" && event.from_agent === "scoper") {
+        return [
+          ["核心问题", p.core_question],
+          ["子问题数", `${p.sub_questions?.length} 项`],
+          ["工作假设", p.hypothesis],
+        ];
+      }
+
+      if (kind === "deliverable" && event.from_agent === "sourcer") {
+        return [
+          ["收集来源", `${p.sources?.length}`],
+          ["数据集", `${p.datasets?.length}`],
+          ["覆盖缺口", `${p.coverage_gaps?.length}`],
+        ];
+      }
+
+      if (kind === "deliverable" && event.from_agent === "analyst") {
+        return [
+          ["论点数", `${p.what_data_says?.length}`],
+          ["解释数", `${p.what_it_means?.length}`],
+          ["未决问题", `${p.what_uncertain?.length}`],
+        ];
+      }
+
+      if (kind === "critique") {
+        const materials = (p.items || []).filter((i) => i.severity === "material");
+        return [
+          ["结论", p.verdict],
+          ["关键问题", `${materials.length}`],
+          ["首个压力点", materials[0]?.issue?.slice(0, 140) || "（无）"],
+        ];
+      }
+
+      if (kind === "final") {
+        return [
+          ["PPT 页数", `${p.deck_outline?.length}`],
+          ["演讲稿段数", `${p.speech_paragraphs?.length}`],
+        ];
+      }
+
+      return [];
+    }
+
+    function renderEvent(event) {
+      const kindColor = KIND_COLOR[event.kind] || { bg: "#E8EDF4", text: "#173A63" };
+      const div = document.createElement("div");
+      div.className = "event panel p-4 sm:p-5";
+      const tokens = event.token_usage
+        ? `${event.token_usage.in}↓ ${event.token_usage.out}↑`
+        : "fixture";
+      const ms = event.duration_ms != null ? `${event.duration_ms}ms` : "";
+
+      div.innerHTML = `
+        <div class="flex gap-4">
+          <div class="w-12 shrink-0 pt-1 text-right font-mono text-xs text-muted">#${String(event.seq).padStart(2, "0")}</div>
+          <div class="min-w-0 flex-1">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <span class="text-sm font-semibold text-ink">${displayAgent(event.from_agent)}</span>
+              <span class="text-muted">→</span>
+              <span class="text-sm font-semibold text-ink">${displayAgent(event.to_agent)}</span>
+              <span class="rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em]" style="background:${kindColor.bg}; color:${kindColor.text}">
+                ${KIND_LABEL[event.kind]}
+              </span>
+              <span class="ml-auto font-mono text-xs text-muted">${tokens} ${ms}</span>
+            </div>
+            <div class="text-[15px] leading-snug text-ink">${event.summary}</div>
+            ${payloadHighlight(event).length > 0 ? `
+              <details class="mt-3">
+                <summary class="cursor-pointer select-none text-xs text-muted hover:text-accent">
+                  查看载荷摘要
+                </summary>
+                <div class="mt-2 space-y-1 border-l-2 border-line pl-3 text-xs text-ink/80">
+                  ${payloadHighlight(event).map(([k, v]) => `
+                    <div><span class="font-medium text-muted">${k}：</span> <span>${escapeHtml(String(v ?? ""))}</span></div>
+                  `).join("")}
+                </div>
+              </details>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      stream.appendChild(div);
+
+      document.querySelectorAll(".agent-pill").forEach((pill) => pill.classList.remove("active"));
+      document.querySelector(`[data-agent="${event.from_agent}"]`)?.classList.add("active");
+      document.querySelector(`[data-agent="${event.to_agent}"]`)?.classList.add("active");
+
+      div.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[c]));
+    }
+
+    function step() {
+      if (cursor >= events.length) {
+        stop();
+        return;
+      }
+
+      renderEvent(events[cursor]);
+      cursor++;
+      counter.textContent = `${cursor} / ${events.length}`;
+    }
+
+    function play() {
+      if (cursor >= events.length) {
+        reset();
+      }
+
+      playing = true;
+      playBtn.textContent = "⏸ 暂停";
+      timer = setInterval(step, STEP_MS);
+    }
+
+    function stop() {
+      playing = false;
+      playBtn.textContent = "▶ 自动播放";
+
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function reset() {
+      stop();
+      stream.innerHTML = "";
+      cursor = 0;
+      counter.textContent = `0 / ${events.length}`;
+      document.querySelectorAll(".agent-pill").forEach((pill) => pill.classList.remove("active"));
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (playing) stop();
+      else play();
+    });
+
+    stepBtn.addEventListener("click", () => {
+      stop();
+      step();
+    });
+
+    resetBtn.addEventListener("click", reset);
+
+    fetch(`/transcripts/${slug}.json`)
+      .then((r) => r.json())
+      .then((data) => {
+        events = data;
+        counter.textContent = `0 / ${events.length}`;
+        step();
+      })
+      .catch((err) => {
+        stream.innerHTML = `<div class="panel p-5 text-warm">加载 transcript 失败：${err}</div>`;
+      });
+  </script>
+</BaseLayout>

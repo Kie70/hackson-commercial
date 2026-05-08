@@ -1,0 +1,129 @@
+{
+  "deck_outline": [
+    {
+      "slide_num": 1,
+      "title": "守护成长",
+      "eyebrow": "AIA HK 港股基金模拟大赛",
+      "body_bullets": [
+        "投资人 陈氏家庭 · HKD 1,000万 · 5 年期",
+        "Investment Team Alpha · 2026.04"
+      ],
+      "speaker_notes": "开场强烈节奏:先讲家庭故事,不讲基金。停一秒。",
+      "chart_ref": null
+    },
+    {
+      "slide_num": 2,
+      "title": "投资人画像 — 陈氏家庭",
+      "eyebrow": "01 PERSONA",
+      "body_bullets": [
+        "陈先生 45 岁中环投行,陈太太 43 岁自由设计师",
+        "大女 12 岁 / 小儿 9 岁,均就读国际学校",
+        "5 年后大女赴英留学 — 这是真实的现金流截止日,不是任意切片",
+        "三条硬约束:本金不损 / 回撤 ≤ -15% / Y4 流动性"
+      ],
+      "speaker_notes": "强调'真实现金流截止日'。这个 persona 选择本身就是差异化卖点 — 多数队伍选'25 岁年轻人'。",
+      "chart_ref": null
+    },
+    {
+      "slide_num": 3,
+      "title": "宏观主线 2026–2031",
+      "eyebrow": "02 MACRO",
+      "body_bullets": [
+        "中东冲突 — IMF Apr 2026 base case:全球增长降至 3.1%,通胀短期上行",
+        "AI 资本周期 — JPM 与 Mercer 同时点名为头号尾部风险",
+        "中美脱钩持续 — HK 作为转口与资本中介的角色重估"
+      ],
+      "speaker_notes": "三条主线,每条都有明确出处。不要展开论证 — 这一页是 framing,不是 argument。",
+      "chart_ref": "4-macro.png"
+    },
+    {
+      "slide_num": 4,
+      "title": "投资逻辑",
+      "eyebrow": "03 STRATEGY",
+      "body_bullets": [
+        "60/40 防御性平衡为骨架",
+        "亚洲与医疗成长提供结构性 alpha",
+        "短久期信用承担 Y4 流动性桥",
+        "目标不是最大化 Sharpe,目标是同时满足三条约束"
+      ],
+      "speaker_notes": "重读最后一句。这是和'最大化 Sharpe'类型方案的核心区别。",
+      "chart_ref": null
+    },
+    {
+      "slide_num": 5,
+      "title": "资产配置",
+      "eyebrow": "03 STRATEGY",
+      "body_bullets": [
+        "JPM Pacific Securities — 25% (250万) Asia equity tilt",
+        "BGF World Healthcare — 20% (200万) 防御性增长",
+        "AIA Global Select Equity — 15% (150万) Global diversifier",
+        "PIMCO GIS Global IG Credit — 25% (250万) 收益核",
+        "Allianz US Short Duration HY — 15% (150万) 流动性桥"
+      ],
+      "speaker_notes": "每只基金一句话讲清角色。不要讲细节 — 后面五页每只基金一页。",
+      "chart_ref": "1-allocation.png"
+    },
+    {
+      "slide_num": 6,
+      "title": "风险收益定位与组合 Sharpe",
+      "eyebrow": "04 RISK",
+      "body_bullets": [
+        "组合星标位于 5 只基金构成的有效前沿附近",
+        "E[R] ≈ 6.6%, σ ≈ 9.5%, Sharpe ≈ 0.40",
+        "数字均为示意性 (illustrative)"
+      ],
+      "speaker_notes": "提示:这一页的数字是示意性的 — 这不是缺陷,是诚实。比赛允许使用现有数据,我们没有跑严格的回测。",
+      "chart_ref": "5-risk-return.png"
+    },
+    {
+      "slide_num": 7,
+      "title": "三情境路径模拟 — 修正后的诚实报告",
+      "eyebrow": "04 RISK",
+      "body_bullets": [
+        "基础情景:median 终值 ~14M (IQR 12-16M)",
+        "牛市 AI 红利兑现:median 终值 ~17M",
+        "熊市 中东+AI 双击:median 10.9M,但 25 分位低于 10M",
+        "诚实承认:bear 情景下约 1/4 路径仍可能突破本金不损约束"
+      ],
+      "speaker_notes": "这是体现 Skeptic 介入价值的关键页 — 第一版方案声称 bear 情景下'安全',Skeptic 红队发现这是 overclaim。修正后的诚实报告才是真正的工程严谨。",
+      "chart_ref": "6-scenarios.png"
+    },
+    {
+      "slide_num": 8,
+      "title": "执行节奏",
+      "eyebrow": "05 EXECUTION",
+      "body_bullets": [
+        "Y0 一次性建仓",
+        "Y2 中检 — 偏离 ±5% 时 rebalance",
+        "Y3 末 — 1/3 IG 转短久期,为 Y4 兑现做准备 (这一步不是可选)",
+        "Y4 兑现 200万,其余仓位继续运行至 Y5 整体评估"
+      ],
+      "speaker_notes": "Y3 rotation 不是可选 — 修订版 findings 明确说这是 bear-tail 风险的主要 mitigation,不能放弃。",
+      "chart_ref": null
+    },
+    {
+      "slide_num": 9,
+      "title": "结论",
+      "eyebrow": "06 CONCLUSION",
+      "body_bullets": [
+        "我们卖的不是基金 —— 是陈家女儿 5 年后的牛津 offer",
+        "目标具体 / 约束清晰 / 结构防御 / 产品契合 / 风险已诚实披露",
+        "感谢评委。Q&A 时间。"
+      ],
+      "speaker_notes": "不要赶。最后这句停一秒再说。",
+      "chart_ref": null
+    }
+  ],
+  "speech_paragraphs": [
+    "各位评委好。接下来 17 分钟,我们想跟各位分享的不是一份基金推荐表,而是一个家庭的故事。陈氏家庭,香港中环。陈先生 45 岁,陈太太 43 岁,有一个 12 岁的女儿和一个 9 岁的儿子。他们手里有 1,000 万港币,他们想用这笔钱做的事情很具体 —— 在 5 年之后,把女儿送进英国读大学。我们今天讲的所有事,都是为了这一件事服务的。",
+    "陈氏家庭的 5 年和别人的 5 年不一样 —— 这不是一个抽象的投资期,而是一个真实的现金流截止日。这给了我们三条硬约束:本金 5 年不能亏损,因为大学不能延期;回撤不超 -15%,这是陈太太睡眠质量的底线;Y4 也就是第四年开始要分批兑现,流动性不能锁死。这三条线决定了之后的一切。",
+    "我们对未来 5 年宏观环境的判断有三条主线。中东冲突的阴影:IMF 2026 年 4 月把全球增长下调到 3.1%,基础情景假设冲突有限度。AI 资本周期:JPMorgan 和 Mercer 都把 AI 资本开支的过度投资列为 2026 年最重要的尾部风险 —— AI 是机会,但 AI 估值崩塌是真实风险。中美脱钩持续:香港作为转口与资本中介的角色,正在被全球重新评估。",
+    "在这个宏观背景之上,我们的投资逻辑是:以 60/40 防御性平衡为骨架,叠加亚洲与医疗成长的结构性 alpha,通过短久期信用提供 Y4 起的流动性桥梁。我们不是在最大化 Sharpe —— 我们是在同时满足三条硬约束的前提下,寻找一个稳定的解。",
+    "具体到 1,000 万港币的分配:JPMorgan Pacific Securities 25%,BlackRock 全球医疗 20%,AIA 全球精选股票 15%,PIMCO 投资级信用债 25%,Allianz 美元短久期高收益债 15%。每一只基金都有它清晰的角色 —— 不是凑五个看起来不错的基金,是这五个角色加起来才能解决这个家庭的问题。",
+    "组合的事前预期:年化收益约 6.6%,波动约 9.5%,Sharpe 约 0.40。这些是示意性数字 —— 我们必须诚实,题目允许使用现有数据,但我们没有时间做严格回测。Sharpe 0.40 看起来不高,但这是有强约束下的解,我们没有为了 Sharpe 而 Sharpe。",
+    "在三种情境下模拟 5 年路径。基础情景下组合 median 终值约 1,400万。牛市情景如果 AI 红利兑现,可能到 1,700万。熊市情景下 median 约 1,090万,但更关键的是 —— 大约 25% 的 bear 路径下,组合会跌破本金不损线。我们必须诚实承认这一点。这不是方案的缺陷被发现,这是工程严谨的体现。",
+    "执行上,Y0 一次性建仓,Y2 做一次中检,Y3 末是关键 —— 我们必须把 1/3 的 IG 债转为短久期,为 Y4 兑现做准备。这一步不是可选的,这是 bear-tail 风险的主要 mitigation。Y4 兑现 200万送女儿留学,剩余仓位继续运行至 Y5。",
+    "我们卖的不是基金,是陈家女儿 5 年后的牛津 offer。目标具体,约束清晰,结构防御,产品契合,风险已经诚实披露。这就是我们的方案。感谢各位评委。"
+  ],
+  "report_markdown": "# Designing a 5-Year Education Fund Portfolio on AIA HK's ILAS Platform\n\n*A constraint-driven portfolio for a Hong Kong cross-border family with a 2030 tuition deadline.*\n\n## Executive Summary\n\nWorking from a specific persona — a Hong Kong dual-income family of four with two children heading to overseas universities in 2030 — this note argues that the 5-year investment horizon should be treated as a hard cash-flow deadline, not an abstract holding period. We propose a 60/40 portfolio of five funds from AIA's Treasure Master Plus 2 platform, built around three constraints: no nominal capital loss, drawdown capped at -15%, and progressive liquidity by Y3.\n\nA red-team review (the Skeptic agent in this pipeline) identified that the initial draft of these findings overclaimed the bear-scenario robustness. The revised analysis below explicitly reports that under the bear scenario approximately one-quarter of paths breach the no-loss constraint and roughly 5% of paths breach the -15% drawdown constraint. The portfolio is defensive, not bulletproof.\n\n## The persona\n\nThe Chen family. 45-year-old IB Vice President, 43-year-old freelance designer, 12-year-old daughter, 9-year-old son. HKD 10 million. The five-year goal is the daughter's UK undergraduate education starting in 2030, with the son following two years later.\n\nThe persona generates three hard constraints: no nominal capital loss, drawdown capped at -15%, progressive liquidity from Y3 onwards.\n\n## Macro framing 2026–2031\n\nThree structural themes shape the planning horizon. The IMF April 2026 baseline projects 3.1% global growth in 2026 under a Middle East conflict that remains limited in duration. JPMorgan and Mercer both name AI capex re-rating as the dominant tail risk to the 2026 outlook. US-China decoupling continues, with Hong Kong's intermediary role under active reassessment.\n\n## Portfolio construction\n\n60% equity, 40% fixed income. Five funds, each chosen for a specific role:\n\n- JPMorgan Pacific Securities (25%) — Asia value/dividend tilt; home-market exposure.\n- BlackRock Global Funds — World Healthcare (20%) — defensive growth; aging demographics.\n- AIA Global Select Equity (15%) — broad global beta; low-correlation diversifier.\n- PIMCO GIS Global Investment Grade Credit (25%) — income core; rate-cycle beneficiary.\n- Allianz US Short Duration High Income (15%) — liquidity bridge for Y4 redemption.\n\nExpected portfolio statistics under base-case assumptions: 6.6% annualised return, 9.5% volatility, ~0.40 Sharpe at rf=3%.\n\n## Honest scenario testing\n\nThree forward paths. Base case: median terminal value approximately HKD 14M (IQR 12–16M). AI bull case: median approximately HKD 17M. Middle East bear case: median HKD 10.9M, but the 25th percentile path falls below HKD 10M, breaching the no-loss constraint in roughly one-quarter of bear paths.\n\nDrawdown distribution under bear conditions: median peak drawdown approximately -12%; 95th percentile drawdown approximately -16%, marginally exceeding the -15% constraint in the worst 5% of paths.\n\nThis honest framing replaced an earlier draft that claimed the portfolio 'satisfied all three constraints' under the bear scenario. The Skeptic agent flagged this as overclaiming, and the analysis was revised.\n\n## Execution\n\nBuild positions at inception. Hold through Y1–Y2. Mid-cycle rebalance in Y2 if any single fund drifts more than ±5% from target. From Y3 onwards, rotate one-third of the IG sleeve into short-duration / money-market — this rotation is not optional, given the bear-tail constraint-breach probability identified above. Y4 distribution of approximately HKD 2 million funds the daughter's first year. Y5 maturity review feeds into the next-stage portfolio for the son's tuition.\n\n## Method\n\nThis report was produced through a five-agent pipeline: a Scoper agent translated the contest brief into a structured research brief; a Sourcer agent assembled the macro and platform data; an Analyst agent produced findings; a Skeptic agent red-teamed the findings and triggered one revision round; an Editor agent assembled this report and the accompanying slide deck and speech notes. Full agent transcript available on the project website."
+}

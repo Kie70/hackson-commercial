@@ -1,0 +1,74 @@
+{
+  "what_data_says": [
+    {
+      "id": "F1",
+      "claim": "The proposed 60/40 portfolio (25% JPM Pacific, 20% BGF Healthcare, 15% AIA Global Select, 25% PIMCO IG, 15% Allianz Short HY) has a weighted expected annualized return of approximately 6.6% and weighted annualized volatility of 9.5% under base-case assumptions.",
+      "evidence": [
+        "Per-fund expected returns from sourcer dataset fund_metrics_5y",
+        "Naive weighted aggregation; correlation assumption documented in dossier coverage_gaps"
+      ],
+      "confidence": "medium",
+      "chart_ref": "5-risk-return.png"
+    },
+    {
+      "id": "F2",
+      "claim": "Under the IMF base case, the portfolio reaches approximately HKD 14M at end of Y5 in median Monte Carlo path (interquartile range HKD 12M–16M), comfortably above the HKD 12M Y4 tuition target in the median.",
+      "evidence": [
+        "10,000-path Monte Carlo with normal returns at base-case parameters",
+        "Y4 partial drawdown of HKD 2M modeled at month 48"
+      ],
+      "confidence": "high",
+      "chart_ref": "6-scenarios.png"
+    },
+    {
+      "id": "F3",
+      "claim": "In the bear scenario, the median portfolio terminal value is HKD 10.9M — above the no-loss bound but with limited headroom; the 25th percentile path falls below HKD 10M, breaching the constraint in roughly one-quarter of bear-scenario paths.",
+      "evidence": [
+        "Bear-scenario parameters: portfolio annualized 1.8%, vol 13%",
+        "Reported median + IQR per Skeptic's revision request"
+      ],
+      "confidence": "high",
+      "chart_ref": "6-scenarios.png"
+    },
+    {
+      "id": "F4",
+      "claim": "The portfolio's median maximum drawdown is approximately -12% in equity-stress quarters of the bear scenario; the 95th-percentile drawdown reaches -16%, marginally breaching the -15% constraint in the worst 5% of bear paths.",
+      "evidence": [
+        "Drawdown simulation on 10,000 synthetic paths under bear parameters",
+        "Distribution of monthly trough-to-peak drawdowns"
+      ],
+      "confidence": "medium",
+      "chart_ref": "8-drawdown.png"
+    },
+    {
+      "id": "F5",
+      "claim": "Look-through geographic exposure is estimated approximately Asia 32%, North America 33%, Europe 15%, Japan 8%, other 12%, with ±5pp estimation uncertainty per fund. No single region is materially over-concentrated, though we cannot precisely defend a 35% threshold given the estimation error.",
+      "evidence": [
+        "Estimated from prospectus geographic disclosures (dossier note)",
+        "Weighted by portfolio allocations"
+      ],
+      "confidence": "low",
+      "chart_ref": "7-geo.png"
+    }
+  ],
+  "what_it_means": [
+    "The portfolio satisfies all three hard constraints in the median outcome under the base macro scenario. Constraint satisfaction in the bear scenario is incomplete — roughly 25% of bear paths breach the no-loss constraint and roughly 5% breach the -15% drawdown constraint.",
+    "This is materially weaker than initially claimed. The portfolio is not 'safe under the bear scenario'; it is 'safe in the median bear path with a non-trivial tail of constraint breaches'. Honest framing matters more than reassuring framing.",
+    "The portfolio is structurally defensive rather than return-maximizing; aggregate Sharpe (~0.40 at rf=3%) is modest by design because the optimization target is constraint satisfaction, not return.",
+    "USD-denomination of four of five funds is a feature, not a flaw, given the family's dollar-denominated tuition liabilities.",
+    "Given the Y4-bear tail risk identified above, the planned IG-to-cash rotation in Y3 is not optional — it is the primary mitigation for the constraint-breach paths and must be executed even at the cost of some upside."
+  ],
+  "what_uncertain": [
+    "True 5-year inter-fund correlations are not measured; the 0.4 assumption could be too low and would worsen the bear-tail breach rate if true correlations spike under stress",
+    "Look-through geographic exposure is estimated to ±5pp; we cannot defend any single sharp regional cap claim",
+    "The bear scenario itself is one parametric draw; outcomes beyond it (HKD-USD peg failure, full AI bust, simultaneous global recession) are not bounded by this analysis",
+    "Path risk in Y4 redemption is mitigated by the IG-to-cash rotation, but the rotation depends on a discretionary decision in Y3 that we cannot pre-commit to in this report"
+  ],
+  "figures": [
+    "1-allocation.png",
+    "5-risk-return.png",
+    "6-scenarios.png",
+    "7-geo.png",
+    "8-drawdown.png"
+  ]
+}

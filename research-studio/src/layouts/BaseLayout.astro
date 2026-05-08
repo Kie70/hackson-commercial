@@ -1,0 +1,73 @@
+---
+import "../styles/globals.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "CaseForge 是一套面向大学校园商赛的 AI 协作工作流，能够把模糊赛题推进成结构化首版 PPT、演讲稿与可回放过程。",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40">
+      <div class="container-wide py-4">
+        <div class="panel panel-tight flex items-center justify-between gap-4">
+          <a href="/" class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">
+              校园商赛 AI 作战队
+            </div>
+            <div class="font-display text-xl tracking-tight text-ink">
+              CaseForge
+            </div>
+          </a>
+          <nav class="hidden items-center gap-6 text-sm text-muted md:flex">
+            <a href="/" class="hover:text-accent">总览</a>
+            <a href="/architecture" class="hover:text-accent">AI 角色</a>
+            <a href="/replay/aia-hk-fund-2026" class="hover:text-accent">回放</a>
+            <a href="/about" class="hover:text-accent">方法</a>
+          </nav>
+          <a href="/reports/aia-hk-fund-contest-2026" class="button button-primary shrink-0">
+            查看案例
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-16 pt-6 sm:pt-8">
+      <slot />
+    </main>
+
+    <footer class="mt-16">
+      <div class="container-wide pb-6">
+        <div class="panel panel-tight flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-xl">
+            <div class="font-display text-lg text-ink">CaseForge</div>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              围绕真实校园场景而建：学生队伍需要更快成型的首版方案、更少的内耗，
+              以及一套能真正支撑上台答辩的 AI 工作流。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-muted">
+            <a href="/architecture" class="hover:text-accent">AI 角色</a>
+            <a href="/about" class="hover:text-accent">方法</a>
+            <a href="/replay/aia-hk-fund-2026" class="hover:text-accent">回放</a>
+            <a href="/rss.xml" class="hover:text-accent">RSS</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

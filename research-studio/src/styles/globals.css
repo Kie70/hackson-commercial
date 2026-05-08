@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    @apply scroll-smooth text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    @apply bg-bg;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(11, 107, 95, 0.12), transparent 28%),
+      radial-gradient(circle at 88% 10%, rgba(181, 74, 26, 0.16), transparent 22%),
+      linear-gradient(rgba(255, 250, 242, 0.65), rgba(255, 250, 242, 0.65)),
+      linear-gradient(rgba(216, 207, 192, 0.42) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(216, 207, 192, 0.42) 1px, transparent 1px);
+    background-size: auto, auto, auto, 28px 28px, 28px 28px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accentSoft text-accent;
+  }
+
+  a {
+    @apply transition;
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto w-full max-w-narrow px-5 sm:px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-[28px] border border-line bg-white/80 shadow-[0_20px_60px_rgba(47,39,24,0.08)] backdrop-blur-sm;
+  }
+
+  .panel-tight {
+    @apply px-5 py-4;
+  }
+
+  .hero-shell {
+    @apply panel relative overflow-hidden px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12;
+    background: linear-gradient(135deg, rgba(255, 250, 242, 0.96), rgba(247, 239, 228, 0.94));
+  }
+
+  .hero-shell::before {
+    content: "";
+    position: absolute;
+    left: -7rem;
+    top: -7rem;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(181, 74, 26, 0.13), transparent 68%);
+  }
+
+  .hero-shell::after {
+    content: "";
+    position: absolute;
+    right: -8rem;
+    bottom: -9rem;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(11, 107, 95, 0.16), transparent 68%);
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted;
+  }
+
+  .section-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: #b54a1a;
+  }
+
+  .button {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2;
+  }
+
+  .button-primary {
+    @apply bg-accent text-white shadow-[0_10px_25px_rgba(11,107,95,0.22)] hover:-translate-y-0.5 hover:bg-accent/90;
+  }
+
+  .button-secondary {
+    @apply border border-line bg-white/70 text-ink hover:-translate-y-0.5 hover:border-accent hover:text-accent;
+  }
+
+  .button-ghost {
+    @apply text-accent hover:text-warm;
+  }
+
+  .tactical-board {
+    @apply relative overflow-hidden rounded-[28px] border border-signal/20 bg-signal p-6 text-white shadow-[0_24px_60px_rgba(23,58,99,0.25)];
+  }
+
+  .tactical-board::after {
+    content: "";
+    position: absolute;
+    right: -3rem;
+    bottom: -4rem;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 216, 148, 0.2), transparent 70%);
+  }
+
+  .label-chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em];
+  }
+
+  .metric-tile {
+    @apply rounded-[22px] border border-line bg-white/75 px-4 py-4;
+  }
+
+  .metric-value {
+    @apply font-display text-3xl leading-none text-ink;
+  }
+
+  .role-card {
+    @apply panel h-full p-5;
+  }
+
+  .flow-step {
+    @apply panel h-full p-5;
+  }
+
+  .report-body {
+    @apply text-[16.5px] leading-[1.85] text-ink/90;
+  }
+
+  .report-body h2 {
+    @apply mt-12 mb-4 font-display text-3xl text-signal;
+  }
+
+  .report-body h3 {
+    @apply mt-8 mb-3 font-display text-xl text-ink;
+  }
+
+  .report-body p {
+    @apply mb-4;
+  }
+
+  .report-body ul {
+    @apply mb-4 ml-6 list-disc space-y-2;
+  }
+
+  .report-body ol {
+    @apply mb-4 ml-6 list-decimal space-y-2;
+  }
+
+  .report-body strong {
+    @apply font-semibold text-signal;
+  }
+
+  .report-body a {
+    @apply text-accent underline decoration-accent/30 underline-offset-4;
+  }
+
+  .report-body blockquote {
+    @apply my-6 border-l-4 border-accent pl-4 italic text-muted;
+  }
+
+  .report-body img {
+    @apply mx-auto my-8 rounded-[24px] border border-line shadow-[0_18px_40px_rgba(47,39,24,0.1)];
+  }
+
+  .report-body table {
+    @apply my-6 w-full border-collapse text-sm;
+  }
+
+  .report-body th {
+    @apply border-b-2 border-line px-3 py-2 text-left font-semibold text-signal;
+  }
+
+  .report-body td {
+    @apply border-b border-line px-3 py-2;
+  }
+}

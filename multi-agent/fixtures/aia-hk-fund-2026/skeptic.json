@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "severity": "material",
+      "targeted_finding_id": "F4",
+      "issue": "The drawdown claim of -12% has confidence='medium' but is presented in what_it_means as fully satisfying the -15% constraint with no caveat. A medium-confidence number cannot be the sole basis for declaring a hard constraint met. Either the confidence must be raised with stronger evidence, or the conclusion in what_it_means must be hedged.",
+      "suggested_fix": "Either: (a) add a stress-test that pushes drawdown to its 95th percentile and check whether THAT exceeds -15%, then claim constraint satisfaction at the 95th percentile; or (b) downgrade the conclusion to 'expected to satisfy under base-case assumptions, with bear-case headroom of 3pp'."
+    },
+    {
+      "severity": "material",
+      "targeted_finding_id": "F5",
+      "issue": "Geographic exposure has confidence='low' (acknowledged) but is then used to support the claim 'no single region exceeds 35%'. A low-confidence estimate cannot support a sharp threshold claim. If the true exposure is ±5pp, Asia could be at 37% and the claim would be wrong.",
+      "suggested_fix": "Either widen the threshold to 'no single region materially exceeds 35%' and explain the ±5pp estimation uncertainty, or move this finding entirely into what_uncertain and stop using it as a defensive talking point."
+    },
+    {
+      "severity": "minor",
+      "targeted_finding_id": "F2",
+      "issue": "The HKD 13.8M terminal-value figure is precise to 0.1M but is the output of Monte Carlo on illustrative parameters. The precision implies false confidence.",
+      "suggested_fix": "Round to 'approximately HKD 14M' or write as a range (HKD 12M–16M interquartile)."
+    }
+  ],
+  "verdict": "revise",
+  "rationale": "Two material issues: confidence levels are mismatched with the strength of the conclusions drawn from them. F4 and F5 both attach hard-threshold claims to medium- and low-confidence numbers respectively. This is the most common failure mode in junior analyst work — letting a precise-looking number do the job that only a rigorous result should do. The minor F2 precision issue would not by itself trigger revision but is worth fixing in the same pass."
+}
