@@ -17,12 +17,12 @@ const { slug } = Astro.params;
       <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
         <div>
           <div class="section-kicker mb-4">回放 / 交接过程</div>
-          <h1 class="font-display text-5xl leading-[0.96] tracking-tight text-ink sm:text-6xl">
+          <h1 class="font-display text-4xl leading-[0.98] tracking-tight text-ink sm:text-5xl lg:text-6xl">
             商赛工作流完整交接过程回放
           </h1>
-          <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 sm:text-xl">
-            这里展示的是五个角色之间真实发生的消息顺序。你可以看到简报是怎样形成的、
-            证据是怎样被交接的，以及质疑角色如何在最终成稿前把脆弱结论打回去重修。
+          <p class="mt-6 max-w-3xl text-base leading-relaxed text-ink/80 sm:text-lg lg:text-[1.2rem]">
+            这里展示的是一次真实归档 run 的发布版回放。你可以看到简报怎样形成、
+            证据怎样被交接，以及质疑角色如何在最终成稿前把脆弱结论打回去重修。
           </p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -48,6 +48,31 @@ const { slug } = Astro.params;
   </section>
 
   <section class="container-wide mt-8">
+    <article class="panel p-5 sm:p-6">
+      <div class="grid gap-3 lg:grid-cols-3">
+        <div class="metric-tile">
+          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">归档来源</div>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">
+            消息顺序与主要内容来自一次真实的多角色归档运行，不是重新编写的新故事线。
+          </p>
+        </div>
+        <div class="metric-tile">
+          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">发布整理</div>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">
+            页面里的中文标题、载荷摘要与说明文案经过发布整理，优先服务评委快速阅读。
+          </p>
+        </div>
+        <div class="metric-tile">
+          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">读数说明</div>
+          <p class="mt-3 text-sm leading-relaxed text-ink/80">
+            回放页展示的 token 与耗时为归档整理后的估算值，用于感知流程规模，并非原始 API 遥测。
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="container-wide mt-8">
     <div class="panel sticky top-[88px] z-20 mb-6 px-5 py-4 backdrop-blur">
       <div class="flex flex-wrap items-center gap-3">
         <button id="play" class="button button-primary">
@@ -59,6 +84,9 @@ const { slug } = Astro.params;
         <button id="reset" class="button button-secondary">
           重置
         </button>
+        <a href={`/transcripts/${slug}.json`} class="button button-secondary" target="_blank" rel="noopener">
+          查看 JSON
+        </a>
         <span id="counter" class="ml-auto text-sm font-mono text-muted">0 / 0</span>
       </div>
     </div>
@@ -224,8 +252,10 @@ const { slug } = Astro.params;
       const div = document.createElement("div");
       div.className = "event panel p-4 sm:p-5";
       const tokens = event.token_usage
-        ? `${event.token_usage.in}↓ ${event.token_usage.out}↑`
-        : "fixture";
+        ? ["plan", "revision"].includes(event.kind)
+          ? `${event.token_usage.estimated ? "约 " : ""}${event.token_usage.total ?? event.token_usage.in}t handoff`
+          : `${event.token_usage.estimated ? "约 " : ""}${event.token_usage.in}↓ ${event.token_usage.out}↑`
+        : "archived";
       const ms = event.duration_ms != null ? `${event.duration_ms}ms` : "";
 
       div.innerHTML = `

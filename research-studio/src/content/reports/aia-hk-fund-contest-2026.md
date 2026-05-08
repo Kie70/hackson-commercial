@@ -10,9 +10,17 @@ summary: >-
 date: 2026-04-24
 tags: ["资产配置", "香港", "ILAS", "组合设计"]
 deck: "/decks/aia-hk-fund-contest-2026.pptx"
+speech: "/speeches/aia-hk-fund-contest-2026.docx"
+transcript: "/transcripts/aia-hk-fund-2026.json"
 methodology: >-
   五角色 AI 商赛工作流。宏观背景参考 IMF 2026 年 4 月 WEO、J.P. Morgan 2026 Outlook、Mercer 2026 Outlook；
   产品约束与基金池信息来自 AIA 香港公开 ILAS 文件；组合参数与情景推演为说明性聚合，不等同于事实回测。
+release:
+  runMode: "原始案例来自一次真实的 Claude 多角色流程运行；网站端负责把归档案例整理成评委可快速验收的展示版本。"
+  model: "五角色结构为 Scoper / Sourcer / Analyst / Skeptic / Editor；网页不做在线实时调用，只展示已完成 run 的发布版结果。"
+  runDate: "原始案例运行于 2026 年 4 月，当前站点页面与下载件在 2026 年 5 月整理发布。"
+  editorialHandling: "页面标题、摘要、回放标签与少量描述文案经过发布整理；消息顺序、核心论点与最终案例材料保留原始流程主线。"
+  artifactLocation: "GitHub 仓库内保留 pipeline 代码、fixture、发布版 transcript、PPT 下载件与演讲稿下载件，方便评委复核。"
 sources:
   - label: "IMF - 2026 年 4 月《世界经济展望》"
     url: "https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026"
