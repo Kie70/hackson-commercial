@@ -12,7 +12,7 @@ const fmtDate = (d: Date) =>
   d.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
 
 const heroSummary =
-  "目标：\n根据赛题更快拿到一版可答辩的首版材料。\n网页端负责发布真实归档案例、角色分工与交接回放；代码仓负责保留多角色流程与可复核结构。";
+  "目标：\n根据赛题更快拿到一版可答辩的首版材料。\n网页端负责发布真实归档案例、角色分工与交接回放；源码部分负责保留完整流程与可核对依据。";
 
 const caseRequirement =
   "比赛要求：每个小组都是一个投资团队，有 1000 万港币的投资资金。各个参赛组需要在公司网站里选择出 5 只基金组成基金投资组合，每只基金的投资比例相加等于 100%，可以自由设置投资比例。";
@@ -20,7 +20,7 @@ const caseRequirement =
 const releaseFields = featured?.data.release
   ? [
       { label: "运行方式", value: featured.data.release.runMode },
-      { label: "模型结构", value: featured.data.release.model },
+      { label: "角色结构", value: featured.data.release.model },
       { label: "运行日期", value: featured.data.release.runDate },
       { label: "发布整理", value: featured.data.release.editorialHandling },
       { label: "原始产物位置", value: featured.data.release.artifactLocation },
@@ -230,14 +230,14 @@ const caseStoryTitle = "从项目作者真实比赛与获奖经历中\n总结出
     <section class="container-wide mt-8">
       <article class="panel p-6 sm:p-8">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-3xl">
-            <div class="section-kicker mb-4">发布说明</div>
-            <h2 class="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
-              这不是在线实时 demo，而是一套给评委快速验收的发布版案例站。
-            </h2>
+            <div class="max-w-3xl">
+              <div class="section-kicker mb-4">发布说明</div>
+              <h2 class="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              这不是在线实时生成页，而是一套给评委快速验收的发布版案例站。
+              </h2>
             <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               站点优先展示一条已经真实跑过的代表性案例，把评委最关心的结果、回放与角色分工压到同一套界面里；
-              真正的多角色流程和复核逻辑则保留在代码仓中，方便继续审看。
+              完整流程和核对依据则保留在源码部分，方便继续审看。
             </p>
           </div>
           <div class="label-chip border-line bg-paper text-muted">评委先看这里</div>

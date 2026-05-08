@@ -6,8 +6,12 @@ import tailwind from "@astrojs/tailwind";
 // and update `site` below.
 // import sitemap from "@astrojs/sitemap";
 
+const site =
+  process.env.SITE_URL
+  ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:4321");
+
 export default defineConfig({
-  site: "https://caseforge.example.com",
+  site,
   integrations: [mdx(), tailwind()],
   markdown: {
     shikiConfig: {

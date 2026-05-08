@@ -21,7 +21,7 @@ const { slug } = Astro.params;
             商赛工作流完整交接过程回放
           </h1>
           <p class="mt-6 max-w-3xl text-base leading-relaxed text-ink/80 sm:text-lg lg:text-[1.2rem]">
-            这里展示的是一次真实归档 run 的发布版回放。你可以看到简报怎样形成、
+            这里展示的是一次真实归档流程的发布版回放。你可以看到简报怎样形成、
             证据怎样被交接，以及质疑角色如何在最终成稿前把脆弱结论打回去重修。
           </p>
         </div>
@@ -65,7 +65,7 @@ const { slug } = Astro.params;
         <div class="metric-tile">
           <div class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">读数说明</div>
           <p class="mt-3 text-sm leading-relaxed text-ink/80">
-            回放页展示的 token 与耗时为归档整理后的估算值，用于感知流程规模，并非原始 API 遥测。
+            回放页展示的处理量（token）与耗时为归档整理后的估算值，用于感知流程规模，并非后台精确计费日志。
           </p>
         </div>
       </div>
@@ -251,16 +251,18 @@ const { slug } = Astro.params;
       const kindColor = KIND_COLOR[event.kind] || { bg: "#E8EDF4", text: "#173A63" };
       const div = document.createElement("div");
       div.className = "event panel p-4 sm:p-5";
-      const tokens = event.token_usage
-        ? ["plan", "revision"].includes(event.kind)
-          ? `${event.token_usage.estimated ? "约 " : ""}${event.token_usage.total ?? event.token_usage.in}t handoff`
-          : `${event.token_usage.estimated ? "约 " : ""}${event.token_usage.in}↓ ${event.token_usage.out}↑`
+      const totalTokens = event.token_usage
+        ? (event.token_usage.total ?? ((event.token_usage.in || 0) + (event.token_usage.out || 0)))
+        : null;
+      const tokens = totalTokens
+        ? `${event.token_usage?.estimated ? "约 " : ""}${totalTokens} tokens`
         : "archived";
       const ms = event.duration_ms != null ? `${event.duration_ms}ms` : "";
+      const stepIndex = Math.max(0, Number(event.seq) - 1);
 
       div.innerHTML = `
         <div class="flex gap-4">
-          <div class="w-12 shrink-0 pt-1 text-right font-mono text-xs text-muted">#${String(event.seq).padStart(2, "0")}</div>
+          <div class="w-12 shrink-0 pt-1 text-right font-mono text-xs text-muted">#${String(stepIndex).padStart(2, "0")}</div>
           <div class="min-w-0 flex-1">
             <div class="mb-2 flex flex-wrap items-center gap-2">
               <span class="text-sm font-semibold text-ink">${displayAgent(event.from_agent)}</span>
