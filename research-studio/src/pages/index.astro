@@ -52,7 +52,7 @@ const proofs = [
   "角色、方法和回放已经拆成独立页面，首页不再承担全部解释工作。",
 ];
 
-const caseStoryTitle = "从项目作者真实比赛并获奖经历推导\n反推总结获奖经验为工作流";
+const caseStoryTitle = "从项目作者真实比赛与获奖经历中\n总结出一套可复用工作流";
 const caseStoryBrief =
   "比赛要求：每个小组都是一个投资团队，有 1000 万港币的投资资金。各个参赛组需要在公司网站里选择出 5 只基金组成基金投资组合，每只基金的投资比例相加等于 100%，可以自由设置投资比例。";
 const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作很低效”";
@@ -63,33 +63,33 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
   description="CaseForge 是一套面向大学校园商赛的 AI 协作工作流，能够把模糊赛题推进成结构化首版 PPT、演讲稿与可回放过程。"
 >
   <section class="container-wide">
-    <div class="mx-auto max-w-[648px]">
-      <div class="hero-shell">
+    <div class="hero-shell">
+      <div class="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
         <div class="relative z-10">
           <div class="section-kicker mb-4">设计根本</div>
-          <h1 class="max-w-[11ch] font-display text-4xl leading-[1.02] tracking-tight text-ink sm:text-5xl">
+          <h1 class="max-w-[16ch] font-display text-5xl leading-[1.08] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[5.4rem]">
             为大学生商赛设计的成品工作流
           </h1>
-          <p class="mt-5 whitespace-pre-line text-base leading-relaxed text-ink/80 sm:text-lg">
+          <p class="mt-6 max-w-2xl whitespace-pre-line text-lg leading-relaxed text-ink/80 sm:text-xl">
             {heroSummary}
           </p>
 
-          <div class="mt-6 space-y-3">
-            <div class="panel p-4">
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <div class="panel p-5">
               <div class="text-sm font-semibold text-signal">它解决什么</div>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
+              <p class="mt-3 text-sm leading-relaxed text-muted">
                 把商赛需要多人合作且繁琐耗时的准备工作完美解决，辅助用户进行成品演讲
               </p>
             </div>
-            <div class="panel p-4">
+            <div class="panel p-5">
               <div class="text-sm font-semibold text-signal">它直接产出什么</div>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
+              <p class="mt-3 text-sm leading-relaxed text-muted">
                 一版可答辩的 PPT 大纲、演讲稿和上台前的指导
               </p>
             </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap gap-3">
+          <div class="mt-8 flex flex-wrap gap-3">
             <a href="/replay/aia-hk-fund-2026" class="button button-primary">
               直接看回放
             </a>
@@ -101,7 +101,7 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
             </a>
           </div>
 
-          <div class="mt-6 grid grid-cols-3 gap-3">
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
             <div class="metric-tile">
               <div class="metric-value">5</div>
               <div class="mt-2 text-sm font-semibold text-ink">AI 角色</div>
@@ -115,97 +115,99 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
               <div class="mt-2 text-sm font-semibold text-ink">最终产物</div>
             </div>
           </div>
-
-          <aside class="panel mt-8 overflow-hidden bg-paper/80 p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
-                  一屏看懂
-                </div>
-                <h2 class="mt-2 font-display text-2xl tracking-tight text-ink">
-                  从题目到答辩包的结构图
-                </h2>
-              </div>
-              <div class="label-chip border-line bg-paper text-muted">首页重点</div>
-            </div>
-
-            <figure class="mt-5">
-              <svg
-                viewBox="0 0 720 430"
-                class="h-auto w-full rounded-[22px] border border-line bg-paper/80 p-4"
-              >
-                <defs>
-                  <marker id="arrow-flow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L9,3 z" fill="#0B6B5F"></path>
-                  </marker>
-                  <marker id="arrow-warm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L9,3 z" fill="#B54A1A"></path>
-                  </marker>
-                </defs>
-
-                <rect x="30" y="150" width="130" height="72" rx="18" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
-                <text x="95" y="178" text-anchor="middle" font-size="12" fill="#5E6472">输入</text>
-                <text x="95" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">模糊赛题</text>
-
-                <rect x="210" y="40" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-                <text x="275" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Scoper</text>
-                <text x="275" y="86" text-anchor="middle" font-size="12" fill="#1F2533">先定义问题</text>
-
-                <rect x="210" y="120" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-                <text x="275" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Sourcer</text>
-                <text x="275" y="166" text-anchor="middle" font-size="12" fill="#1F2533">再围绕问题找证据</text>
-
-                <rect x="210" y="200" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
-                <text x="275" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Analyst</text>
-                <text x="275" y="246" text-anchor="middle" font-size="12" fill="#1F2533">把材料压成主线</text>
-
-                <rect x="210" y="280" width="130" height="60" rx="16" fill="#FCE6D9" stroke="#B54A1A" stroke-width="2"></rect>
-                <text x="275" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#B54A1A">Skeptic</text>
-                <text x="275" y="326" text-anchor="middle" font-size="12" fill="#1F2533">主动打回脆弱结论</text>
-
-                <rect x="390" y="150" width="130" height="72" rx="18" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
-                <text x="455" y="178" text-anchor="middle" font-size="12" fill="#5E6472">通过审视后</text>
-                <text x="455" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">Editor</text>
-
-                <rect x="570" y="110" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
-                <text x="630" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">PPT 大纲</text>
-
-                <rect x="570" y="185" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
-                <text x="630" y="221" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">演讲稿</text>
-
-                <rect x="570" y="260" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
-                <text x="630" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">回放记录</text>
-
-                <line x1="160" y1="186" x2="210" y2="70" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-                <line x1="160" y1="186" x2="210" y2="150" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-                <line x1="160" y1="186" x2="210" y2="230" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-
-                <line x1="340" y1="230" x2="390" y2="186" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-                <path d="M 340 310 Q 375 260 340 230" fill="none" stroke="#B54A1A" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-warm)"></path>
-                <text x="362" y="286" font-size="11" fill="#B54A1A">质疑后修订</text>
-
-                <line x1="520" y1="186" x2="570" y2="140" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-                <line x1="520" y1="186" x2="570" y2="215" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-                <line x1="520" y1="186" x2="570" y2="290" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
-              </svg>
-            </figure>
-          </aside>
         </div>
+
+        <aside class="panel relative z-10 overflow-hidden bg-paper/80 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
+                一屏看懂
+              </div>
+              <h2 class="mt-2 font-display text-2xl tracking-tight text-ink">
+                从题目到答辩包的结构图
+              </h2>
+            </div>
+            <div class="label-chip border-line bg-paper text-muted">首页重点</div>
+          </div>
+
+          <figure class="mt-6">
+            <svg
+              viewBox="0 0 720 430"
+              class="h-auto w-full rounded-[22px] border border-line bg-paper/80 p-4"
+            >
+              <defs>
+                <marker id="arrow-flow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#0B6B5F"></path>
+                </marker>
+                <marker id="arrow-warm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#B54A1A"></path>
+                </marker>
+              </defs>
+
+              <rect x="30" y="150" width="130" height="72" rx="18" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
+              <text x="95" y="178" text-anchor="middle" font-size="12" fill="#5E6472">输入</text>
+              <text x="95" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">模糊赛题</text>
+
+              <rect x="210" y="40" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
+              <text x="275" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Scoper</text>
+              <text x="275" y="86" text-anchor="middle" font-size="12" fill="#1F2533">先定义问题</text>
+
+              <rect x="210" y="120" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
+              <text x="275" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Sourcer</text>
+              <text x="275" y="166" text-anchor="middle" font-size="12" fill="#1F2533">再围绕问题找证据</text>
+
+              <rect x="210" y="200" width="130" height="60" rx="16" fill="#D8EFE7" stroke="#0B6B5F" stroke-width="2"></rect>
+              <text x="275" y="226" text-anchor="middle" font-size="18" font-weight="700" fill="#0B6B5F">Analyst</text>
+              <text x="275" y="246" text-anchor="middle" font-size="12" fill="#1F2533">把材料压成主线</text>
+
+              <rect x="210" y="280" width="130" height="60" rx="16" fill="#FCE6D9" stroke="#B54A1A" stroke-width="2"></rect>
+              <text x="275" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#B54A1A">Skeptic</text>
+              <text x="275" y="326" text-anchor="middle" font-size="12" fill="#1F2533">主动打回脆弱结论</text>
+
+              <rect x="390" y="150" width="130" height="72" rx="18" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
+              <text x="455" y="178" text-anchor="middle" font-size="12" fill="#5E6472">通过审视后</text>
+              <text x="455" y="204" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2533">Editor</text>
+
+              <rect x="570" y="110" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
+              <text x="630" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">PPT 大纲</text>
+
+              <rect x="570" y="185" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
+              <text x="630" y="221" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">演讲稿</text>
+
+              <rect x="570" y="260" width="120" height="60" rx="16" fill="#FFFFFF" stroke="#D8CFC0" stroke-width="2"></rect>
+              <text x="630" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#173A63">回放记录</text>
+
+              <line x1="160" y1="186" x2="210" y2="70" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+              <line x1="160" y1="186" x2="210" y2="150" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+              <line x1="160" y1="186" x2="210" y2="230" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+
+              <line x1="340" y1="230" x2="390" y2="186" stroke="#0B6B5F" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+              <path d="M 340 310 Q 375 260 340 230" fill="none" stroke="#B54A1A" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-warm)"></path>
+              <text x="362" y="286" font-size="11" fill="#B54A1A">质疑后修订</text>
+
+              <line x1="520" y1="186" x2="570" y2="140" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+              <line x1="520" y1="186" x2="570" y2="215" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+              <line x1="520" y1="186" x2="570" y2="290" stroke="#173A63" stroke-width="2.5" marker-end="url(#arrow-flow)"></line>
+            </svg>
+          </figure>
+        </aside>
       </div>
     </div>
   </section>
 
   <section class="container-wide mt-16">
-    <div class="mx-auto max-w-[648px]">
-      <div class="section-kicker mb-4">它到底解决什么</div>
-      <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl whitespace-pre-line">
-        {problemHeading}
-      </h2>
+    <div class="panel p-6 sm:p-8 lg:p-10">
+      <div class="max-w-4xl">
+        <div class="section-kicker mb-4">它到底解决什么</div>
+        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl whitespace-pre-line">
+          {problemHeading}
+        </h2>
+      </div>
 
-      <div class="mt-8 space-y-4">
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
         {
           problems.map((item) => (
-            <article class="panel p-6">
+            <article class="rounded-[24px] border border-line bg-white/72 p-6">
               <h3 class="font-display text-2xl leading-snug text-ink">{item.title}</h3>
               <p class="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
             </article>
@@ -216,17 +218,19 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
   </section>
 
   <section class="container-wide mt-16">
-    <div class="mx-auto max-w-[648px]">
-      <div class="panel p-6 sm:p-8">
-        <div class="section-kicker mb-4">为什么不是聊天框加人工分工</div>
-        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink">
-          它不是在替代一个工具，而是在替代一整段返工。
-        </h2>
-        <p class="mt-4 text-base leading-relaxed text-muted">
-          CaseForge 的关键不是“能写”，而是把破题、取材、成论、质疑、成稿排成一个正确顺序。
-        </p>
+    <div class="panel p-6 sm:p-8 lg:p-10">
+      <div class="grid gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
+        <div>
+          <div class="section-kicker mb-4">为什么不是聊天框加人工分工</div>
+          <h2 class="font-display text-4xl leading-tight tracking-tight text-ink">
+            它不是在替代一个工具，而是在替代一整段返工。
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-muted">
+            CaseForge 的关键不是“能写”，而是把破题、取材、成论、质疑、成稿排成一个正确顺序。
+          </p>
+        </div>
 
-        <div class="mt-6 overflow-x-auto rounded-[24px] border border-line">
+        <div class="overflow-x-auto rounded-[24px] border border-line">
           <div class="grid min-w-[535px] grid-cols-[110px_1fr_1fr] bg-paper text-sm">
             <div class="border-b border-line px-4 py-3 font-semibold text-ink">节点</div>
             <div class="border-b border-l border-line px-4 py-3 font-semibold text-ink">默认做法</div>
@@ -248,7 +252,7 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
 
   {featured && (
     <section class="container-wide mt-16">
-      <div class="mx-auto max-w-[648px] space-y-4">
+      <div class="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
         <article class="panel p-6 sm:p-8">
           <div class="section-kicker mb-4">案例证明</div>
           <h2 class="font-display whitespace-pre-line text-4xl leading-tight tracking-tight text-ink">
@@ -301,40 +305,38 @@ const problemHeading = "解决的不是“不会用 AI”\n而是“队伍协作
   )}
 
   <section id="case-files" class="container-wide mt-16">
-    <div class="mx-auto max-w-[648px]">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div class="section-kicker mb-4">案例列表</div>
-          <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-            已发布的工作流产物。
-          </h2>
-        </div>
-        <div class="text-sm text-muted">当前已发布 {reports.length} 个案例</div>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div class="section-kicker mb-4">案例列表</div>
+        <h2 class="font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+          已发布的工作流产物。
+        </h2>
       </div>
+      <div class="text-sm text-muted">当前已发布 {reports.length} 个案例</div>
+    </div>
 
-      <div class="mt-8 grid gap-4">
-        {
-          reports.map((report) => (
-            <a href={`/reports/${report.slug}`} class="panel block p-6 hover:-translate-y-0.5">
-              <div class="grid gap-5">
-                <div class="text-xs font-mono uppercase tracking-[0.16em] text-muted">
-                  {fmtDate(report.data.date)}
-                </div>
-                <div>
-                  <h3 class="font-display text-2xl leading-snug text-ink">{report.data.title}</h3>
-                  {report.data.subtitle && (
-                    <p class="mt-2 text-sm leading-relaxed text-muted">{report.data.subtitle}</p>
-                  )}
-                  <p class="mt-4 text-sm leading-relaxed text-ink/80">
-                    {report.data.summary}
-                  </p>
-                </div>
-                <div class="text-right text-sm font-semibold text-accent">查看 →</div>
+    <div class="mt-8 grid gap-4">
+      {
+        reports.map((report) => (
+          <a href={`/reports/${report.slug}`} class="panel block p-6 hover:-translate-y-0.5">
+            <div class="grid gap-5 lg:grid-cols-[160px_1fr_auto] lg:items-start">
+              <div class="text-xs font-mono uppercase tracking-[0.16em] text-muted">
+                {fmtDate(report.data.date)}
               </div>
-            </a>
-          ))
-        }
-      </div>
+              <div>
+                <h3 class="font-display text-2xl leading-snug text-ink">{report.data.title}</h3>
+                {report.data.subtitle && (
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{report.data.subtitle}</p>
+                )}
+                <p class="mt-4 text-sm leading-relaxed text-ink/80">
+                  {report.data.summary}
+                </p>
+              </div>
+              <div class="text-right text-sm font-semibold text-accent">查看 →</div>
+            </div>
+          </a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
