@@ -1,13 +1,13 @@
 [
   {
     "seq": 1,
-    "timestamp": "2026-05-08T10:00:56.761663",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "orchestrator",
     "to_agent": "scoper",
     "kind": "plan",
-    "summary": "Scope the topic: (test)",
+    "summary": "Scope the topic: (replay from fixture)",
     "payload": {
-      "topic": "(test)",
+      "topic": "(replay from fixture)",
       "user_goal": "",
       "constraints": ""
     },
@@ -16,7 +16,7 @@
   },
   {
     "seq": 2,
-    "timestamp": "2026-05-08T10:00:56.761663",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "scoper",
     "to_agent": "orchestrator",
     "kind": "deliverable",
@@ -101,7 +101,7 @@
   },
   {
     "seq": 3,
-    "timestamp": "2026-05-08T10:00:56.761663",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "orchestrator",
     "to_agent": "sourcer",
     "kind": "plan",
@@ -183,7 +183,7 @@
   },
   {
     "seq": 4,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "sourcer",
     "to_agent": "orchestrator",
     "kind": "deliverable",
@@ -284,7 +284,7 @@
   },
   {
     "seq": 5,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "orchestrator",
     "to_agent": "analyst",
     "kind": "plan",
@@ -295,7 +295,7 @@
   },
   {
     "seq": 6,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "analyst",
     "to_agent": "orchestrator",
     "kind": "deliverable",
@@ -382,7 +382,7 @@
   },
   {
     "seq": 7,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "orchestrator",
     "to_agent": "skeptic",
     "kind": "plan",
@@ -393,7 +393,7 @@
   },
   {
     "seq": 8,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "skeptic",
     "to_agent": "orchestrator",
     "kind": "critique",
@@ -430,7 +430,7 @@
   },
   {
     "seq": 9,
-    "timestamp": "2026-05-08T10:00:56.762666",
+    "timestamp": "2026-05-08T11:57:05.401880",
     "from_agent": "orchestrator",
     "to_agent": "analyst",
     "kind": "revision",
@@ -441,7 +441,7 @@
   },
   {
     "seq": 10,
-    "timestamp": "2026-05-08T10:00:56.763664",
+    "timestamp": "2026-05-08T11:57:05.402879",
     "from_agent": "analyst",
     "to_agent": "orchestrator",
     "kind": "deliverable",
@@ -528,7 +528,7 @@
   },
   {
     "seq": 11,
-    "timestamp": "2026-05-08T10:00:56.763664",
+    "timestamp": "2026-05-08T11:57:05.402879",
     "from_agent": "orchestrator",
     "to_agent": "skeptic",
     "kind": "plan",
@@ -539,7 +539,7 @@
   },
   {
     "seq": 12,
-    "timestamp": "2026-05-08T10:00:56.763664",
+    "timestamp": "2026-05-08T11:57:05.402879",
     "from_agent": "skeptic",
     "to_agent": "orchestrator",
     "kind": "critique",
@@ -557,7 +557,7 @@
   },
   {
     "seq": 13,
-    "timestamp": "2026-05-08T10:00:56.763664",
+    "timestamp": "2026-05-08T11:57:05.402879",
     "from_agent": "orchestrator",
     "to_agent": "editor",
     "kind": "plan",
@@ -717,7 +717,7 @@
   },
   {
     "seq": 14,
-    "timestamp": "2026-05-08T10:00:56.763664",
+    "timestamp": "2026-05-08T11:57:05.403879",
     "from_agent": "editor",
     "to_agent": "orchestrator",
     "kind": "final",

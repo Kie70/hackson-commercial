@@ -44,6 +44,12 @@ class Sourcer(Agent):
     output_schema = DataDossier
     system_prompt = SYSTEM
 
+    # The Sourcer is the ONLY agent with tool access. This is enforced at
+    # both the API call layer (only these tools are sent to the model) and
+    # at the dispatch layer (returned tool_use blocks for any other tool
+    # name are refused). See agents/base.py for the enforcement logic.
+    allowed_tools = ["web_search", "web_fetch", "perplexity_search"]
+
     def _compose_user_prompt(self, input_payload: dict) -> str:
         return (
             "Here is the ResearchBrief from the Scoper:\n\n"

@@ -71,6 +71,9 @@ class Editor(Agent):
     output_schema = EditorOutput
     system_prompt = SYSTEM
 
+    # Editor formats; Editor does not research. No tools.
+    allowed_tools: list[str] = []
+
     def _compose_user_prompt(self, input_payload: dict) -> str:
         return (
             "ResearchBrief:\n"

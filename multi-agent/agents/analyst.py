@@ -54,6 +54,13 @@ class Analyst(Agent):
     output_schema = Findings
     system_prompt = SYSTEM
 
+    # Analyst works only from the dossier — does NOT re-fetch data. This is
+    # a deliberate constraint: the Sourcer is the system's single point of
+    # data acquisition, so claims in the Findings can be traced to a
+    # SourceRecord. Giving the Analyst its own web tools would break that
+    # provenance chain.
+    allowed_tools: list[str] = []
+
     def _compose_user_prompt(self, input_payload: dict) -> str:
         is_revision = input_payload.get("critique") is not None
         if is_revision:

@@ -76,6 +76,13 @@ class Skeptic(Agent):
     output_schema = Critique
     system_prompt = SYSTEM
 
+    # Skeptic gets NO tools. This is a security/methodology boundary: a
+    # Skeptic that can fetch its own data could go off and gather counter-
+    # evidence, but then it would be doing the Analyst's job. Its purpose
+    # is to spot internal inconsistency in the Findings as written, not to
+    # do parallel research.
+    allowed_tools: list[str] = []
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._fixture_round = 0  # incremented each fixture call

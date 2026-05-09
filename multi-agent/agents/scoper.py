@@ -46,6 +46,11 @@ class Scoper(Agent):
     output_schema = ResearchBrief
     system_prompt = SYSTEM
 
+    # Scoper is a pure thinking layer — no tools. Defense in depth: the
+    # base class also defaults to [], but stating it explicitly here makes
+    # the intent auditable.
+    allowed_tools: list[str] = []
+
     def _compose_user_prompt(self, input_payload: dict) -> str:
         return (
             f"Topic: {input_payload['topic']}\n\n"
