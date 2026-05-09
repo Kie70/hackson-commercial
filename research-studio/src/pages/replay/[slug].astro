@@ -194,6 +194,41 @@ const { slug } = Astro.params;
       editor: "成稿",
     };
 
+    const LOCALIZED_SUMMARY = {
+      1: "明确赛题目标、约束条件与最终交付标准",
+      2: "产出研究简报：5 个子问题，4 项证据需求",
+      3: "根据研究简报收集所需资料与基金信息",
+      4: "产出证据材料包：4 个来源，2 组数据，2 项覆盖缺口",
+      5: "基于材料形成首轮分析判断",
+      6: "产出结论 v1：5 条核心判断，4 项未决问题",
+      7: "启动第 1 轮质疑复核",
+      8: "质疑结论：需要修订，存在 2 项实质问题",
+      9: "将质疑意见打回给成论角色修订",
+      10: "产出结论 v2：按质疑意见完成修订",
+      11: "启动第 2 轮质疑复核",
+      12: "质疑结论：通过，无实质问题",
+      13: "结论通过后整理最终答辩材料",
+      14: "输出成稿：9 页 PPT 与 9 段演讲稿",
+    };
+
+    const LOCALIZED_HIGHLIGHTS = {
+      2: [
+        ["核心问题", "在限定基金池里，为 2030 教育金节点设计一套兼顾本金、回撤与流动性的 5 年组合方案"],
+        ["子问题数", "5 项"],
+        ["工作假设", "采用 60/40 结构，以权益三分法和固收双层结构共同满足约束"],
+      ],
+      8: [
+        ["结论", "需要修订"],
+        ["关键问题", "2 项"],
+        ["首个压力点", "熊市情景的结论过强，现有证据不足以直接支持“已满足回撤阈值”的硬判断"],
+      ],
+      12: [
+        ["结论", "通过"],
+        ["关键问题", "0 项"],
+        ["复核结果", "上一轮针对熊市情景和区域暴露的两项实质问题已被修正"],
+      ],
+    };
+
     function displayAgent(agent) {
       const key = String(agent || "").toLowerCase();
       if (!AGENT_NAME[key]) return agent;
@@ -201,6 +236,9 @@ const { slug } = Astro.params;
     }
 
     function payloadHighlight(event) {
+      const localized = LOCALIZED_HIGHLIGHTS[event.seq];
+      if (localized) return localized;
+
       const p = event.payload || {};
       const kind = event.kind;
 
@@ -247,6 +285,19 @@ const { slug } = Astro.params;
       return [];
     }
 
+    function displaySummary(event) {
+      return LOCALIZED_SUMMARY[event.seq] || event.summary;
+    }
+
+    function formatDuration(durationMs) {
+      if (durationMs == null) return "";
+      if (durationMs >= 1000) {
+        const seconds = Math.round((durationMs / 1000) * 10) / 10;
+        return `${seconds}s`;
+      }
+      return `${durationMs}ms`;
+    }
+
     function renderEvent(event) {
       const kindColor = KIND_COLOR[event.kind] || { bg: "#E8EDF4", text: "#173A63" };
       const div = document.createElement("div");
@@ -255,10 +306,11 @@ const { slug } = Astro.params;
         ? (event.token_usage.total ?? ((event.token_usage.in || 0) + (event.token_usage.out || 0)))
         : null;
       const tokens = totalTokens
-        ? `${event.token_usage?.estimated ? "约 " : ""}${totalTokens} tokens`
+        ? `${event.token_usage?.estimated ? "~" : ""}${totalTokens} tokens`
         : "archived";
-      const ms = event.duration_ms != null ? `${event.duration_ms}ms` : "";
+      const duration = formatDuration(event.duration_ms);
       const stepIndex = Math.max(0, Number(event.seq) - 1);
+      const summary = displaySummary(event);
 
       div.innerHTML = `
         <div class="flex gap-4">
@@ -268,12 +320,12 @@ const { slug } = Astro.params;
               <span class="text-sm font-semibold text-ink">${displayAgent(event.from_agent)}</span>
               <span class="text-muted">→</span>
               <span class="text-sm font-semibold text-ink">${displayAgent(event.to_agent)}</span>
-              <span class="rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em]" style="background:${kindColor.bg}; color:${kindColor.text}">
-                ${KIND_LABEL[event.kind]}
-              </span>
-              <span class="ml-auto font-mono text-xs text-muted">${tokens} ${ms}</span>
-            </div>
-            <div class="text-[15px] leading-snug text-ink">${event.summary}</div>
+               <span class="rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em]" style="background:${kindColor.bg}; color:${kindColor.text}">
+                 ${KIND_LABEL[event.kind]}
+               </span>
+              <span class="ml-auto font-mono text-xs text-muted">${tokens}${duration ? ` · ${duration}` : ""}</span>
+             </div>
+            <div class="text-[15px] leading-snug text-ink">${summary}</div>
             ${payloadHighlight(event).length > 0 ? `
               <details class="mt-3">
                 <summary class="cursor-pointer select-none text-xs text-muted hover:text-accent">

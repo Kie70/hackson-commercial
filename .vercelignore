@@ -1,0 +1,9 @@
+.git
+.claude
+multi-agent
+contest_speech.docx
+research-studio/node_modules
+research-studio/.astro
+research-studio/dist
+research-studio/.astro-dev*.log
+research-studio/dev-server*.log

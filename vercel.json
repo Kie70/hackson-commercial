@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix research-studio ci",
+  "buildCommand": "npm --prefix research-studio run build",
+  "outputDirectory": "research-studio/dist"
+}

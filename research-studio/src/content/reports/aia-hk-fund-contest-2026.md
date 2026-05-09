@@ -10,7 +10,7 @@ summary: >-
 date: 2026-04-24
 tags: ["资产配置", "香港", "ILAS", "组合设计"]
 deck: "/decks/aia-hk-fund-contest-2026.pptx"
-speech: "/speeches/aia-hk-fund-contest-2026.docx"
+speech: "/contest_speech.docx"
 transcript: "/transcripts/aia-hk-fund-2026.json"
 methodology: >-
   五角色 AI 商赛工作流。宏观背景参考 IMF 2026 年 4 月 WEO、J.P. Morgan 2026 Outlook、Mercer 2026 Outlook；
